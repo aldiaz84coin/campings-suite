@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte de asesora</title>
+<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study game, warm and encouraging, exam-accurate
+   IDEA a Spanish passport: burgundy cover, white visa pages, ink stamps earned per destination
+   PICTURE three large rubber stamps (Sofía, Ottawa, Varsovia) that ink in as parts are passed, beside the live question card
+   COLOUR burgundy ground #4f0f20, white pages, gold #d9aa3f; inks green #0b7a57, red #c8102e, blue #2347a8
+   TYPE Archivo condensed 800 for stamps and titles + Archivo 400 text
+   LAYOUT laptop: cover band, then a two-page spread (route left, game right); phone: title, stamps in a row, game */
+:root{color-scheme:light dark;--cover:#4f0f20;--gold:#d9aa3f;--page:light-dark(#ffffff,#1f1418);--ink:light-dark(#1c1216,#f3e9ec);--mute:light-dark(#6e5a61,#b9a3aa);--line:light-dark(#e6dadf,#3c2a31);--soft:light-dark(#f7f1f3,#2a1b21);--bg-i:#0b7a57;--ca-i:#c8102e;--pl-i:#2347a8;--ok:light-dark(#0b7a57,#4fd1a5);--bad:light-dark(#c8102e,#ff7a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cover);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cover{color:#fbeff2;padding:clamp(20px,3vw,36px) max(4vw,16px) 18px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;max-width:1320px;margin:0 auto}
+.cover h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-stretch:80%;font-weight:800;color:var(--gold)}
+.cover p{margin:6px 0 0;max-width:60ch;color:#f1d9df}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{border:1px solid #8a3a4e;border-radius:10px;padding:8px 14px;min-width:92px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-stretch:80%;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#e7c3cc}
+.spread{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+@media(min-width:900px){.spread{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.route{border-right:2px dashed var(--line);border-radius:16px 0 0 16px}.game{border-radius:0 16px 16px 0}}
+.page{background:var(--page);padding:clamp(18px,2.6vw,32px)}
+.route{border-radius:16px 16px 0 0}
+.game{border-radius:0 0 16px 16px}
+@media(min-width:900px){.route,.game{min-height:640px}}
+h2{font-size:22px;line-height:1.15;margin:0 0 4px;font-stretch:85%;font-weight:800}
+.mute{color:var(--mute);font-size:14px}
+.stops{display:grid;gap:18px;margin-top:18px;position:relative}
+.stop{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:none;border:2px solid transparent;border-radius:14px;padding:8px}
+.stop[aria-pressed=true]{border-color:var(--line);background:var(--soft)}
+.stamp{--c:var(--mute);width:120px;height:120px;border-radius:50%;border:4px double var(--c);display:grid;place-content:center;text-align:center;color:var(--c);opacity:.35;border-style:dashed;transform:rotate(0);transition:transform .4s}
+.stamp b{font-size:24px;line-height:1;font-stretch:65%;font-weight:800;text-transform:uppercase}
+.stamp i{font-style:normal;font-size:13px;font-stretch:75%;line-height:1.2}
+.stamp.half{opacity:.7;border-style:double}
+.stamp.done{opacity:1;border-style:double;transform:rotate(-9deg);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.stamp.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(1.5) rotate(-20deg);opacity:0}70%{transform:scale(.95) rotate(-8deg)}100%{transform:rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.stamp.pop{animation:none}.stamp{transition:none}}
+.sinfo h3{margin:0;font-size:19px;font-stretch:85%;line-height:1.2}
+.sinfo p{margin:2px 0 8px;font-size:14px;color:var(--mute)}
+.meter{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;margin-top:4px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--c,var(--ok))}
+.meter em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.stops{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:6px 2px}.stamp{width:92px;height:92px}.stamp b{font-size:19px}.stamp i{font-size:11px}.sinfo p,.meter{display:none}.sinfo h3{font-size:15px}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:-4px 0 18px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;font-weight:700;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--cover)}
+:root[data-theme=dark] .tabs button[aria-selected=true]{border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true]{border-color:var(--gold)}}
+.btn{background:var(--cover);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}
+.timer{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.timer span{display:block;height:100%;background:var(--gold);transition:width 1s linear}
+.q{font-size:clamp(19px,2.2vw,23px);line-height:1.3;font-weight:700;margin:0 0 16px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--page);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--mute)}
+.opt b{width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--page))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--page))}
+.opt.gone{opacity:.25}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.expl strong{display:block}
+.result{text-align:center;padding:10px 0}
+.big{font-size:clamp(48px,8vw,72px);font-weight:800;font-stretch:70%;line-height:1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--soft)}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}
+label.tg{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+label.tg input{width:20px;height:20px}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--page);color:var(--ink);min-height:44px}
+textarea{width:100%;min-height:260px;font:16px/1.55 Archivo,system-ui,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--page);color:var(--ink);resize:vertical}
+.case{border-left:4px solid var(--c,var(--cover));padding:4px 0 4px 14px;margin:12px 0}
+.case p{margin:6px 0}
+.checks{display:grid;gap:4px;margin:12px 0}
+.checks label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:15px;min-height:44px}
+.checks input{width:20px;height:20px}
+.det{font-size:12px;color:var(--ok);white-space:nowrap}
+.clock{font-size:28px;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums}
+.card{border:2px solid var(--line);border-radius:16px;padding:22px;background:var(--soft)}
+.hints{margin:12px 0 0;padding-left:20px}
+.bases dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px;margin:12px 0}
+.bases dt{font-weight:700}.bases dd{margin:0}
+@media(max-width:600px){.bases dl{grid-template-columns:minmax(0,1fr)}.bases dd{margin-bottom:8px}}
+a{color:inherit}
+.foot{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:#e7c3cc;font-size:13px}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div>
+    <h1>Pasaporte de Anita</h1>
+    <p>Asesoría técnica en el exterior, convocatoria 2027. Tu ruta por orden de preferencia: Bulgaria, Canadá y Polonia. Sella cada escala superando las dos partes de la prueba.</p>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="sXp">0</b><span>puntos de viaje</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>mejor racha</span></div>
+    <div class="stat"><b id="sStamps">0/3</b><span>sellos</span></div>
+  </div>
+</header>
+<main class="spread">
+  <section class="page route" aria-label="Ruta">
+    <h2>Tu ruta</h2>
+    <div class="mute">Elige escala. Test aprobado y supuesto aprobado ponen el sello.</div>
+    <div class="stops" id="stops"></div>
+  </section>
+  <section class="page game" aria-label="Juego">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="test" aria-selected="true">Parte 1: test</button>
+      <button role="tab" data-t="sup" aria-selected="false">Parte 2: supuesto</button>
+      <button role="tab" data-t="trib" aria-selected="false">Ante la comisión</button>
+      <button role="tab" data-t="bases" aria-selected="false">Las bases</button>
+    </div>
+    <div id="panel"></div>
+  </section>
+</main>
+<p class="foot">Hecho para practicar. Las preguntas se basan en normativa pública; las cifras de la prueba proceden de convocatorias anteriores y conviene confirmarlas en la Resolución de 28 de octubre de 2026 (BOE de 31 de octubre).</p>
+<script>
+{
+const STOPS=[
+ {id:'bg',city:'Sofía',country:'Bulgaria',ord:'1ª opción',c:'var(--bg-i)',theme:'Marco normativo y administración',prog:'Secciones bilingües, Consejería de Educación en Bulgaria'},
+ {id:'ca',city:'Ottawa',country:'Canadá',ord:'2ª opción',c:'var(--ca-i)',theme:'Programas de la acción educativa exterior',prog:'Profesores visitantes, ISA, auxiliares; Agregaduría en Canadá'},
+ {id:'pl',city:'Varsovia',country:'Polonia',ord:'3ª opción',c:'var(--pl-i)',theme:'Lenguas, MCER, certificación y Europa',prog:'Secciones bilingües, formación del profesorado'}
+];
+const Q=[
+ ['bg','¿Qué norma regula con carácter general la acción educativa española en el exterior?',['Real Decreto 1027/1993, de 25 de junio','Real Decreto 1137/2002, de 31 de octubre','Ley Orgánica 8/1985 (LODE)','Ley 7/1991, de 21 de marzo'],'El RD 1027/1993 es la norma de cabecera: regula centros, secciones, agrupaciones, programas y la estructura (Consejerías, Agregadurías, asesorías). El RD 1137/2002 regula los DELE y la Ley 7/1991 crea el Instituto Cervantes.'],
+ ['bg','¿Qué real decreto modificó el RD 1027/1993 sobre acción educativa en el exterior?',['Real Decreto 1138/2002','Real Decreto 1137/2002','Real Decreto 104/1988','Real Decreto Legislativo 5/2015'],'El RD 1138/2002 modificó el RD 1027/1993. Ojo con el 1137/2002, de la misma fecha, que regula los DELE.'],
+ ['bg','¿Qué ley regula la Acción y el Servicio Exterior del Estado?',['Ley 2/2014, de 25 de marzo','Ley 40/2015, de 1 de octubre','Ley 39/2015, de 1 de octubre','Ley Orgánica 3/2020'],'La Ley 2/2014 ordena la acción exterior y la organización de las Misiones Diplomáticas, en las que se integran las Consejerías sectoriales como las de Educación.'],
+ ['bg','¿Qué artículo de la Constitución atribuye al Estado la competencia exclusiva en relaciones internacionales?',['Art. 149.1.3ª','Art. 27','Art. 149.1.30ª','Art. 148.1.17ª'],'El 149.1.3ª reserva al Estado las relaciones internacionales; el 149.1.30ª se refiere a la regulación de títulos académicos y normas básicas del art. 27, que reconoce el derecho a la educación.'],
+ ['bg','¿Qué artículo de la Constitución reconoce el derecho a la educación y la libertad de enseñanza?',['Art. 27','Art. 20','Art. 44','Art. 149.1.30ª'],'Art. 27 CE. El 20 trata la libertad de expresión y el 44 el acceso a la cultura.'],
+ ['bg','La LOMLOE, que modifica la LOE de 2006, es la…',['Ley Orgánica 3/2020, de 29 de diciembre','Ley Orgánica 8/2013, de 9 de diciembre','Ley Orgánica 2/2006, de 3 de mayo','Ley Orgánica 3/2022, de 31 de marzo'],'LOMLOE = LO 3/2020. La LO 8/2013 es la LOMCE, la LO 2/2006 la LOE y la LO 3/2022 la de ordenación e integración de la FP.'],
+ ['bg','En el país de destino, ¿bajo qué dirección actúa la Consejería de Educación?',['Se integra en la Misión Diplomática, bajo la jefatura del Embajador, y depende del Ministerio de Educación','Depende solo del Instituto Cervantes','Depende de la comunidad autónoma de origen del personal','Es un organismo autónomo sin dependencia de la Embajada'],'Las Consejerías son unidades técnicas de la Misión Diplomática: actúan bajo la jefatura del Embajador y dependen del Ministerio de Educación en lo orgánico y funcional.'],
+ ['bg','Según la Ley 39/2015, ¿cuál es el plazo para interponer recurso de alzada contra un acto expreso?',['Un mes','Dos meses','Diez días hábiles','Tres meses'],'Art. 122 de la Ley 39/2015: un mes si el acto es expreso. Útil para resolver supuestos sobre reclamaciones de solicitantes de programas.'],
+ ['bg','El texto refundido del Estatuto Básico del Empleado Público se aprobó por…',['Real Decreto Legislativo 5/2015, de 30 de octubre','Ley 7/2007, de 12 de abril','Real Decreto 276/2007','Ley 30/1984'],'TREBEP = RDL 5/2015. La Ley 7/2007 fue el EBEP original, hoy refundido.'],
+ ['bg','¿En qué año entró Bulgaria en la Unión Europea?',['2007','2004','2013','1995'],'Bulgaria y Rumanía entraron en 2007. Polonia lo hizo en la gran ampliación de 2004.'],
+ ['bg','¿Qué moneda usa Bulgaria desde el 1 de enero de 2026?',['El euro','El lev','El złoty','La corona'],'Bulgaria adoptó el euro el 1 de enero de 2026, sustituyendo al lev. Buen dato de contexto para la defensa oral.'],
+ ['bg','El 24 de mayo se celebra en Bulgaria el día de…',['La educación, la cultura búlgaras y el alfabeto eslavo','La independencia','La unificación','La Constitución'],'El 24 de mayo honra a Cirilo y Metodio y al alfabeto cirílico; es una fecha muy presente en los centros educativos y una ocasión para actividades conjuntas con las secciones bilingües.'],
+ ['bg','El alumnado de una sección bilingüe de español en Bulgaria que cumple los requisitos puede obtener…',['El título de Bachiller español además del título nacional','Solo un diploma de asistencia','Automáticamente el DELE C2','El título de Graduado en ESO'],'En el programa de secciones bilingües de Europa central y oriental, el alumnado que supera los requisitos obtiene el título de Bachiller del sistema español junto al de su país.'],
+ ['ca','¿A quién se dirigen las Agrupaciones de Lengua y Cultura Españolas (ALCE)?',['Al alumnado hijo de residentes españoles en el exterior','A profesorado extranjero de español','A estudiantes universitarios Erasmus','A adultos extranjeros principiantes'],'Las ALCE ofrecen enseñanzas complementarias de lengua y cultura españolas a hijos de españoles residentes en el exterior, fuera del horario escolar.'],
+ ['ca','Las enseñanzas complementarias de lengua y cultura españolas (ALCE) se ordenan por…',['La Orden EDU/3122/2010','El Real Decreto 1137/2002','La Ley 2/2014','La Orden ECD/65/2015'],'La Orden EDU/3122/2010 ordena las enseñanzas de las ALCE, con niveles referidos al MCER.'],
+ ['ca','¿Qué son las International Spanish Academies (ISA)?',['Centros de EE. UU. y Canadá con programas de inmersión en español reconocidos por el Ministerio','Sedes del Instituto Cervantes','Centros de titularidad del Estado español','Escuelas oficiales de idiomas en el extranjero'],'Las ISA son centros de los sistemas educativos de EE. UU. y Canadá con programas de enseñanza en español, vinculados al Ministerio mediante convenio. Las asesorías les dan apoyo y formación.'],
+ ['ca','El programa de Profesores visitantes consiste en…',['Docentes españoles contratados por autoridades educativas de EE. UU. y Canadá para enseñar en sus centros','Inspectores que visitan las Consejerías','Profesores extranjeros que hacen estancias en España','Docentes que imparten ALCE'],'Los profesores visitantes son contratados por los distritos o autoridades educativas del país, con apoyo y seguimiento de la Consejería y sus asesorías.'],
+ ['ca','¿Qué hace el programa de auxiliares de conversación?',['Lleva a jóvenes titulados a apoyar la enseñanza de lenguas en centros de otros países, y viceversa','Contrata intérpretes para las Embajadas','Forma a examinadores del DELE','Financia viajes de estudios'],'Los auxiliares apoyan al profesorado de lenguas. Hay españoles en el exterior y extranjeros en España; las asesorías suelen gestionar su seguimiento.'],
+ ['ca','La Agregaduría de Educación en Canadá depende de…',['La Consejería de Educación en Estados Unidos y Canadá','La Consejería de Educación en Reino Unido','La Embajada de España en México','El Instituto Cervantes de Nueva York'],'Así figura en la convocatoria: las asesorías técnicas en Canadá dependen de la Agregaduría, que a su vez depende de la Consejería en EE. UU. y Canadá.'],
+ ['ca','En Canadá, la competencia en educación primaria y secundaria corresponde a…',['Las provincias y territorios','El Gobierno federal','Los municipios','Un ministerio federal de educación'],'No hay ministerio federal de educación: cada provincia y territorio tiene su sistema. Por eso los acuerdos se firman con autoridades provinciales o distritos escolares.'],
+ ['ca','¿Cuál es la única provincia canadiense oficialmente bilingüe (inglés y francés)?',['Nuevo Brunswick','Quebec','Ontario','Columbia Británica'],'Nuevo Brunswick. En Quebec el francés es la única lengua oficial de la provincia.'],
+ ['ca','¿En cuál de estos países hay centros de titularidad del Estado español?',['Marruecos','Canadá','Polonia','Bulgaria'],'Hay centros de titularidad del Estado en Andorra, Colombia, Francia, Guinea Ecuatorial, Italia, Marruecos, Portugal y Reino Unido.'],
+ ['ca','Los centros de titularidad mixta, con participación del Estado español, están en…',['Argentina y Brasil','Francia e Italia','EE. UU. y Canadá','Bulgaria y Polonia'],'Colegio Parque de España en Rosario (Argentina) y Colegio Miguel de Cervantes en São Paulo (Brasil).'],
+ ['ca','¿En cuál de estos países NO hay programa de secciones bilingües de español del Ministerio?',['Canadá','Bulgaria','Polonia','Hungría'],'Las secciones bilingües están en Europa central y oriental (Bulgaria, Eslovaquia, Hungría, Polonia, República Checa, Rumanía, Rusia), China y Turquía. Canadá trabaja con ISA y profesores visitantes.'],
+ ['pl','¿Qué organismo publicó el Marco Común Europeo de Referencia para las Lenguas en 2001?',['El Consejo de Europa','La Comisión Europea','El Instituto Cervantes','La UNESCO'],'El MCER es del Consejo de Europa (2001). No confundir con la Unión Europea.'],
+ ['pl','¿Qué aporta especialmente el Volumen complementario del MCER (2018/2020)?',['Descriptores de mediación y de competencia plurilingüe y pluricultural','La supresión del nivel C2','Un examen oficial europeo','Un currículo común obligatorio'],'Amplía descriptores, sobre todo de mediación, y desarrolla la competencia plurilingüe y pluricultural. Muy útil para justificar actividades en supuestos.'],
+ ['pl','En el MCER, los niveles B1 y B2 corresponden al usuario…',['Independiente','Básico','Competente','Avanzado nativo'],'A1-A2 básico, B1-B2 independiente, C1-C2 competente.'],
+ ['pl','Los Diplomas de Español como Lengua Extranjera (DELE) los otorga…',['El Instituto Cervantes en nombre del Ministerio de Educación, según el RD 1137/2002','La Consejería de Educación de cada país','Las universidades del país de destino','El Consejo de Europa'],'El RD 1137/2002 regula los DELE: los otorga el Instituto Cervantes en nombre del Ministerio de Educación.'],
+ ['pl','El Instituto Cervantes se creó por…',['La Ley 7/1991, de 21 de marzo','El Real Decreto 1027/1993','La Ley 2/2014','La Ley Orgánica 2/2006'],'Ley 7/1991. Está adscrito al Ministerio de Asuntos Exteriores; colabora con las Consejerías, por ejemplo en la promoción del DELE.'],
+ ['pl','¿Qué instituciones promueven el SIELE?',['Instituto Cervantes, UNAM, Universidad de Salamanca y Universidad de Buenos Aires','Consejo de Europa y Comisión Europea','Ministerio de Educación y Real Academia Española','Solo el Instituto Cervantes'],'El SIELE es un certificado digital de español promovido por esas cuatro instituciones.'],
+ ['pl','¿Cuáles son las tres partes del Portfolio Europeo de las Lenguas?',['Pasaporte, Biografía lingüística y Dossier','Diagnóstico, Desarrollo y Evaluación','Comprensión, Expresión e Interacción','Libro, Cuaderno y Diario'],'Pasaporte de lenguas, Biografía lingüística y Dossier. Herramienta del Consejo de Europa para la autoevaluación.'],
+ ['pl','¿Qué periodo abarca el actual programa Erasmus+?',['2021-2027','2014-2020','2019-2025','2024-2030'],'Erasmus+ 2021-2027. Puede ser recurso de formación y movilidad para el profesorado de secciones bilingües.'],
+ ['pl','eTwinning es…',['Una comunidad europea de centros escolares para proyectos colaborativos en línea','Un examen de lenguas europeo','Un programa de becas universitarias','Un sistema de convalidación de títulos'],'Comunidad de centros escolares de Europa, integrada en la Plataforma Europea de Educación Escolar. Buena idea para hermanar secciones bilingües con centros españoles.'],
+ ['pl','¿En qué año entró Polonia en la Unión Europea?',['2004','2007','1995','2013'],'En la ampliación de 2004, junto a otros nueve países.'],
+ ['pl','¿Cómo se llama el examen final de la secundaria superior en Polonia?',['Matura (egzamin maturalny)','Abitur','Baccalauréat','Leaving Certificate'],'La matura. El alumnado de secciones bilingües prepara a la vez la matura y las pruebas para el título español.'],
+ ['pl','¿Cuál de estas tareas NO es propia de una asesoría técnica en el exterior?',['Expedir títulos académicos oficiales','Diseñar y dar formación al profesorado','Elaborar materiales didácticos','Hacer seguimiento de programas como secciones bilingües o auxiliares'],'Los títulos los expide el Ministerio. La asesoría apoya programas, forma profesorado, elabora materiales y promueve la lengua y la cultura.']
+];
+const CASES={
+ bg:[{t:'Plan de acogida en una sección bilingüe',p:['En septiembre se incorporan tres docentes españoles nuevos a la sección bilingüe de un instituto de Sofía. La dirección búlgara señala problemas de coordinación del curso pasado: programaciones sin alinear con el currículo búlgaro y poca comunicación con las familias.','Diseña, como asesora técnica, un plan de acogida e integración para el profesorado y un protocolo de coordinación con la dirección del centro para el primer trimestre.'],x:[['Acogida práctica del profesorado (alojamiento, trámites, centro)','acogida|bienvenida|tramite|alojamiento|integracion'],['Alineación con el currículo búlgaro y el del título español','curricul|programacion|bachiller']],lang:'Redacta en el idioma del puesto un correo breve a la dirección del instituto proponiendo la primera reunión de coordinación.'},
+     {t:'Caída de matrícula en español',p:['Un instituto bilingüe de una ciudad de provincia ha perdido un tercio de solicitudes de ingreso en dos años. Las familias dudan del valor del español frente al inglés y al alemán.','Elabora un plan de promoción y un plan de actuación con las autoridades educativas búlgaras para recuperar la demanda.'],x:[['Análisis de causas con datos','dato|causa|encuesta|matricula|solicitud'],['Acciones de promoción (jornadas, redes, antiguos alumnos, DELE)','promocion|jornada|redes|antiguos|dele|difusion']],lang:'Redacta en el idioma del puesto un texto breve para las familias explicando las ventajas de la sección.'}],
+ ca:[{t:'Formación para profesores visitantes e ISA',p:['Llegan a una provincia canadiense 25 profesores visitantes y hay 12 centros ISA con profesorado local de distinto nivel de español. Las distancias son enormes.','Diseña el plan anual de formación de la asesoría: detección de necesidades, modalidades, contenidos y evaluación.'],x:[['Detección de necesidades','necesidad|cuestionario|diagnost|encuesta'],['Modalidad híbrida o en línea por la distancia','linea|online|hibrid|virtual|plataforma|distancia']],lang:'Redacta en inglés o francés el anuncio de la primera sesión de formación para el profesorado local.'},
+     {t:'Un distrito quiere su primer programa en español',p:['Un distrito escolar de Ontario quiere abrir un programa de inmersión en español y pregunta cómo colaborar con el Ministerio español, incluida la posible vinculación a la red ISA.','Prepara la respuesta de la asesoría: pasos, recursos del Ministerio que se pueden ofrecer y acompañamiento durante el primer curso.'],x:[['Recursos del Ministerio (ISA, profesores visitantes, auxiliares, materiales)','isa|visitante|auxiliar|material|recurso'],['Acompañamiento y seguimiento del primer curso','acompan|seguimiento|visita|reunion']],lang:'Redacta en inglés o francés la respuesta inicial al responsable del distrito.'}],
+ pl:[{t:'Jornadas para profesorado polaco de español',p:['La Consejería te encarga organizar unas jornadas de dos días para profesorado polaco de las secciones bilingües, centradas en la evaluación por competencias y en la mediación.','Diseña las jornadas: objetivos, programa, ponentes, logística y cómo medirás su impacto en el aula.'],x:[['Contenidos con base en el MCER y su Volumen complementario','mcer|marco comun|mediacion|volumen complementario|competencia'],['Medición del impacto en el aula, no solo satisfacción','impacto|aula|observacion|seguimiento']],lang:'Redacta en el idioma del puesto la invitación oficial a las jornadas.'},
+     {t:'Preparar las pruebas finales',p:['Los resultados de las pruebas para el título español han bajado en dos secciones bilingües polacas, sobre todo en expresión escrita, mientras el alumnado prepara también la matura.','Diseña un plan de apoyo: materiales, formación del profesorado, calendario compatible con la matura y evaluación de resultados.'],x:[['Compatibilidad con el calendario de la matura','matura|calendario|compatib'],['Materiales para la expresión escrita','material|escrit|redaccion|rubrica']],lang:'Redacta en el idioma del puesto una nota a las direcciones de los centros con el calendario del plan.'}]
+};
+const BASE=[['Contexto y diagnóstico de la situación','contexto|diagnost|situacion de partida|analisis'],['Marco normativo citado con precisión','1027/1993|real decreto|orden |normativa|lomloe|ley '],['Objetivos concretos y medibles','objetivo'],['Actuaciones con responsables','actuacion|actividad|responsable|medida'],['Temporalización realista','temporaliz|calendario|cronograma|trimestre|septiembre|semana'],['Coordinación con Consejería y autoridades locales','consejer|agregadur|autoridad|coordinac|direccion'],['Evaluación con indicadores','evaluac|indicador|seguimiento'],['Recursos y presupuesto','recurso|presupuesto|material|coste']];
+const TRIB=[
+ ['¿Por qué Bulgaria como primera opción?',['Conocimiento del programa de secciones bilingües','Qué aportas desde tu experiencia','Contexto del país: UE, euro, alfabeto, sistema educativo']],
+ ['Cuéntanos tu primer mes como asesora técnica.',['Conocer la Consejería y su plan de actuación','Visitar centros y escuchar al profesorado','Detectar necesidades antes de proponer']],
+ ['¿Cómo resolverías un conflicto entre un docente español y la dirección del centro local?',['Escucha de ambas partes','Normativa y convenio aplicables','Mediación, acuerdos escritos, seguimiento']],
+ ['¿Cómo evaluarías el impacto de un plan de formación?',['Indicadores antes y después','Observación en aula y evidencias de aprendizaje','Más allá de la encuesta de satisfacción']],
+ ['Diferencias entre ALCE, secciones bilingües e ISA.',['Destinatarios de cada programa','Dónde se implantan','Qué titulación o reconocimiento ofrecen']],
+ ['¿Cómo promoverías el DELE en los centros de tu asesoría?',['Colaboración con el Instituto Cervantes','Relación con niveles del MCER','Valor para familias y alumnado']],
+ ['Resume tu supuesto práctico en un minuto en el idioma del puesto.',['Estructura clara: problema, propuesta, evaluación','Vocabulario educativo preciso','Ritmo pausado']],
+ ['¿Qué papel tiene la tecnología en la formación del profesorado a distancia?',['Modalidades híbridas y plataformas','Comunidades de práctica','Ejemplo concreto que hayas hecho']],
+ ['¿Cómo atenderías la diversidad del alumnado en un programa de español en el exterior?',['DUA y adaptación de materiales','Distintos niveles de partida','Ejemplo de tu práctica docente']],
+ ['¿Qué sabes de la estructura de la acción educativa exterior?',['RD 1027/1993 y su modificación','Consejerías, Agregadurías, asesorías','Principales programas']],
+ ['¿Cómo te coordinarías con el Instituto Cervantes y otros organismos españoles en el país?',['Funciones de cada uno','Actividades conjuntas','Evitar duplicidades']],
+ ['Si tuvieras que elegir una sola mejora para el programa del país, ¿cuál sería y cómo la medirías?',['Concreción','Viabilidad','Indicador claro']]
+];
+const KEY='pasaporte-asesora-v1';
+let S={xp:0,best:0,stamps:{bg:{t:0,s:0},ca:{t:0,s:0},pl:{t:0,s:0}},drafts:{},pen:true,stop:'bg',tab:'test'};
+let R=null,timer=null,supT=null,tribT=null,popId=null;
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('es-ES');
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(d){try{const v=d&&d.stamps?d:JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.stamps)S=Object.assign(S,v)}catch(e){}}
+function stop(){return STOPS.find(s=>s.id===S.stop)}
+function stats(){
+ $('#sXp').textContent=S.xp;$('#sStreak').textContent=S.best;
+ $('#sStamps').textContent=STOPS.filter(s=>S.stamps[s.id].t>=2.5&&S.stamps[s.id].s>=7.5).length+'/3';
+}
+function renderStops(){
+ $('#stops').innerHTML=STOPS.map(s=>{const st=S.stamps[s.id],t=st.t>=2.5,u=st.s>=7.5,cls=t&&u?'done':(t||u?'half':'');
+  return `<button class="stop" data-s="${s.id}" aria-pressed="${S.stop===s.id}" style="--c:${s.c}">
+  <span class="stamp ${cls} ${popId===s.id?'pop':''}" style="--c:${s.c}"><b>${s.city}</b><i>${s.country}<br>${t&&u?'Sellado':s.ord}</i></span>
+  <span class="sinfo"><h3>${s.country}</h3><p>${s.theme}. ${s.prog}.</p>
+  <span class="meter"><span>Test</span><span class="bar"><span style="width:${st.t/5*100}%"></span></span><em>${fmt(st.t)}/5</em></span>
+  <span class="meter"><span>Supuesto</span><span class="bar"><span style="width:${st.s/15*100}%"></span></span><em>${fmt(st.s)}/15</em></span></span></button>`}).join('');
+ popId=null;
+}
+function setTab(t){S.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));clearInterval(timer);clearInterval(tribT);render();save()}
+function render(){({test:testIntro,sup:supIntro,trib:tribView,bases:basesView})[S.tab]()}
+/* ---------- Test ---------- */
+function testIntro(){
+ if(R&&R.stop===S.stop&&R.i<R.qs.length)return qView();
+ const s=stop(),n=Q.filter(q=>q[0]===s.id).length;
+ $('#panel').innerHTML=`<h2>Escala ${s.city}: ${s.theme}</h2>
+ <p class="mute">10 preguntas de un banco de ${n}, 45 segundos cada una. Como en la prueba real, se puntúa de 0 a 5, se aprueba con 2,5 y cada fallo resta un quinto de acierto: si dudas, deja en blanco. Tienes un comodín 50/50 por ronda.</p>
+ <label class="tg"><input type="checkbox" id="pen" ${S.pen?'checked':''}> Restar 1/5 por fallo, como en la prueba oficial</label>
+ <div class="row" style="margin-top:12px"><button class="btn" id="go">Despegar</button><button class="btn alt" id="mix">Simulacro mixto: ${Q.length} preguntas</button><span class="mute">Mejor nota aquí: ${fmt(S.stamps[s.id].t)}/5</span></div>`;
+ $('#pen').onchange=e=>{S.pen=e.target.checked;save()};
+ $('#go').onclick=()=>startRound(false);$('#mix').onclick=()=>startRound(true);
+}
+function startRound(mix){
+ mix=mix===true;
+ const qs=(mix?shuffle(Q):shuffle(Q.filter(q=>q[0]===S.stop)).slice(0,10)).map(q=>({q:q[1],o:shuffle(q[2].map((t,i)=>({t,ok:i===0}))),e:q[3]}));
+ R={stop:S.stop,mix,qs,i:0,ok:0,bad:0,streak:0,fifty:true,ans:null};qView();
+}
+function qView(){
+ const q=R.qs[R.i];R.ans=null;R.left=45;R.gone=[];
+ drawQ();clearInterval(timer);
+ timer=setInterval(()=>{R.left--;const b=$('#tb');if(b)b.style.width=(R.left/45*100)+'%';const c=$('#tl');if(c)c.textContent=R.left+' s';if(R.left<=0)answer(-1)},1000);
+}
+function drawQ(){
+ const q=R.qs[R.i],done=R.ans!==null;
+ $('#panel').innerHTML=`<div class="qhead"><span>Pregunta ${R.i+1} de ${R.qs.length}</span><span>Aciertos ${R.ok} · Racha ${R.streak}</span><span id="tl">${done?'':R.left+' s'}</span></div>
+ <div class="timer"><span id="tb" style="width:${done?0:R.left/45*100}%"></span></div>
+ <p class="q">${q.q}</p>
+ <div class="opts">${q.o.map((o,i)=>{let c='';if(done){if(o.ok)c='right';else if(i===R.ans)c='wrong'}else if(R.gone.includes(i))c='gone';
+  return `<button class="opt ${c}" data-i="${i}" ${done||R.gone.includes(i)?'disabled':''}><b>${'ABCD'[i]}</b><span>${o.t}</span></button>`}).join('')}</div>
+ ${done?`<div class="expl"><strong>${R.ans>=0&&q.o[R.ans].ok?'¡Correcto!':R.ans<0?'Se acabó el tiempo':'No era esa'}</strong>${q.e}</div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="nx">${R.i+1<R.qs.length?'Siguiente':'Ver resultado'}</button></div>`
+ :`<div class="row" style="margin-top:14px"><button class="btn alt" id="ff" ${R.fifty?'':'disabled'}>Comodín 50/50</button><button class="btn alt" id="sk">En blanco</button></div>`}`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+ if(done)$('#nx').onclick=()=>{R.i++;R.i<R.qs.length?qView():endRound()};
+ else{$('#ff').onclick=fifty;$('#sk').onclick=()=>answer(-1)}
+}
+function fifty(){const q=R.qs[R.i];R.fifty=false;R.gone=shuffle(q.o.map((o,i)=>o.ok?-1:i).filter(i=>i>=0)).slice(0,2);drawQ()}
+function answer(i){
+ if(R.ans!==null)return;clearInterval(timer);R.ans=i;const q=R.qs[R.i];
+ if(i>=0&&q.o[i].ok){R.ok++;R.streak++;S.xp+=10+(R.streak>=3?5:0);S.best=Math.max(S.best,R.streak)}
+ else{if(i>=0)R.bad++;R.streak=0}
+ save();stats();drawQ();
+}
+function endRound(){
+ const n=R.qs.length,sc=Math.max(0,(R.ok-(S.pen?R.bad/5:0))*5/n),st=S.stamps[R.stop],was=st.t>=2.5&&st.s>=7.5;
+ if(!R.mix)st.t=Math.max(st.t,Math.round(sc*100)/100);const pass=sc>=2.5;
+ if(pass)S.xp+=30;if(!was&&st.t>=2.5&&st.s>=7.5)popId=R.stop;
+ save();stats();renderStops();
+ $('#panel').innerHTML=`<div class="result"><div class="mute">${R.mix?'Nota del simulacro mixto':'Nota de la ronda en '+stop().city}</div><div class="big">${fmt(sc)}<span style="font-size:.4em">/5</span></div>
+ <p><span class="pill ${pass?'ok':'bad'}">${pass?'Parte 1 superada':'Aún no llegas al 2,5'}</span></p>
+ <p class="mute">${R.ok} aciertos, ${R.bad} fallos, ${n-R.ok-R.bad} en blanco. ${R.mix?(pass?'Buen nivel global. Los sellos se ganan en cada escala.':'Repasa las explicaciones y prueba escala por escala.'):pass?(st.s>=7.5?'Escala sellada.':'Ahora el supuesto práctico para sellar la escala.'):'Repasa las explicaciones y vuelve a intentarlo.'}</p>
+ <div class="row" style="justify-content:center"><button class="btn" id="again">Otra ronda</button>${pass&&!R.mix&&st.s<7.5?'<button class="btn alt" id="toSup">Ir al supuesto</button>':''}</div></div>`;
+ const m=R.mix;R=null;$('#again').onclick=()=>startRound(m);const g=$('#toSup');if(g)g.onclick=()=>setTab('sup');
+}
+/* ---------- Supuesto ---------- */
+function supIntro(){
+ const s=stop(),cs=CASES[s.id],k=S.drafts[s.id+'_k']||0,c=cs[k],key=s.id+k;
+ const items=BASE.concat(c.x).concat([['Parte en idioma: '+c.lang,'']]);
+ $('#panel').innerHTML=`<h2>Supuesto práctico en ${s.city}</h2>
+ <p class="mute">En la prueba real se proponen uno o varios supuestos sobre funciones de la asesoría, con dos horas y parte en el idioma del puesto. Se puntúa de 0 a 15 y se aprueba con 7,5. Después se lee ante la comisión.</p>
+ <div class="row"><select id="cs" aria-label="Supuesto">${cs.map((x,i)=>`<option value="${i}" ${i==k?'selected':''}>${x.t}</option>`).join('')}</select>
+ <select id="dur" aria-label="Tiempo"><option value="7200">2 horas (real)</option><option value="1800">Sprint de 30 min</option><option value="600">Esquema de 10 min</option></select>
+ <button class="btn alt" id="st">Iniciar reloj</button><span class="clock" id="clk">--:--</span></div>
+ <div class="case" style="--c:${s.c}">${c.p.map(p=>`<p>${p}</p>`).join('')}</div>
+ <textarea id="draft" placeholder="Escribe aquí tu respuesta o tu esquema. Se guarda solo en este navegador."></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn" id="chk">Corregir con la lista</button><span class="mute" id="wc"></span></div>
+ <div id="res"></div>`;
+ const ta=$('#draft');ta.value=S.drafts[key]||'';
+ const wc=()=>{$('#wc').textContent=(ta.value.trim()?ta.value.trim().split(/\s+/).length:0)+' palabras'};wc();
+ ta.oninput=()=>{S.drafts[key]=ta.value;wc();save()};
+ $('#cs').onchange=e=>{S.drafts[s.id+'_k']=+e.target.value;save();supIntro()};
+ $('#st').onclick=()=>{clearInterval(supT);let left=+$('#dur').value;$('#clk').textContent=mmss(left);supT=setInterval(()=>{left--;const e=$('#clk');if(!e||left<0){clearInterval(supT);if(e)e.textContent='¡Tiempo!';return}e.textContent=mmss(left)},1000)};
+ $('#chk').onclick=()=>{
+  const t=norm(ta.value);
+  $('#res').innerHTML=`<h2 style="margin-top:18px">Autocorrección</h2><p class="mute">Marco en verde lo que detecto en tu texto. Revisa y marca solo lo que de verdad está bien desarrollado.</p>
+  <div class="checks">${items.map((it,i)=>{const d=it[1]&&new RegExp(it[1]).test(t);return `<label><input type="checkbox" data-i="${i}" ${d?'checked':''}><span>${it[0]}</span>${d?'<span class="det">detectado</span>':'<span></span>'}</label>`}).join('')}</div>
+  <div class="row"><button class="btn" id="score">Calcular nota</button><span class="big" id="sv" style="font-size:40px"></span></div>`;
+  $('#score').onclick=()=>{
+   const on=[...document.querySelectorAll('.checks input')].filter(x=>x.checked).length,sc=Math.round(on/items.length*15*100)/100,st=S.stamps[s.id],was=st.t>=2.5&&st.s>=7.5;
+   $('#sv').textContent=fmt(sc)+'/15';
+   if(sc>st.s){if(sc>=7.5&&st.s<7.5)S.xp+=50;st.s=sc}
+   if(!was&&st.t>=2.5&&st.s>=7.5)popId=s.id;
+   save();stats();renderStops();
+   $('#sv').insertAdjacentHTML('afterend',` <span class="pill ${sc>=7.5?'ok':'bad'}">${sc>=7.5?'Parte 2 superada':'Por debajo de 7,5'}</span>`);
+  };
+ };
+}
+/* ---------- Comisión ---------- */
+function tribView(){
+ let i=Math.floor(Math.random()*TRIB.length),left=120;
+ const draw=()=>{const q=TRIB[i];
+ $('#panel').innerHTML=`<h2>Ante la comisión</h2><p class="mute">Tras leer el supuesto, la comisión puede preguntarte durante un máximo de 20 minutos. Responde en voz alta en unos 2 minutos y luego mira las pistas.</p>
+ <div class="card"><p class="q" style="margin:0">${q[0]}</p><div class="row" style="margin-top:14px"><span class="clock" id="tc">${mmss(left)}</span><button class="btn" id="tgo">Responder</button><button class="btn alt" id="tnx">Otra pregunta</button><button class="btn alt" id="th">Ver pistas</button></div><ul class="hints" id="hl" hidden>${q[1].map(h=>`<li>${h}</li>`).join('')}</ul></div>`;
+ $('#tgo').onclick=()=>{clearInterval(tribT);left=120;tribT=setInterval(()=>{left--;const e=$('#tc');if(!e){clearInterval(tribT);return}e.textContent=left>0?mmss(left):'Cierra la idea';if(left<=0){clearInterval(tribT);S.xp+=5;save();stats()}},1000)};
+ $('#tnx').onclick=()=>{clearInterval(tribT);left=120;let j;do{j=Math.floor(Math.random()*TRIB.length)}while(j===i);i=j;draw()};
+ $('#th').onclick=()=>{$('#hl').hidden=false}};
+ draw();
+}
+/* ---------- Bases ---------- */
+function basesView(){
+ $('#panel').innerHTML=`<div class="bases"><h2>Cómo es la prueba</h2>
+ <p class="mute">Resumen de convocatorias anteriores y de la de 2026. Confirma cada dato en las bases oficiales.</p>
+ <dl>
+ <dt>Convocatoria vigente</dt><dd>Resolución de 28 de octubre de 2026 (BOE de 31 de octubre): 19 puestos de asesoría técnica, con plazas en Bulgaria, Canadá y Polonia, entre otros países. Solicitudes del 3 al 24 de noviembre de 2026.</dd>
+ <dt>Requisito de idioma</dt><dd>Acreditar el nivel del idioma, o de uno de los idiomas, que el anexo I fija para cada puesto.</dd>
+ <dt>Fase general</dt><dd>Méritos según baremo, sobre 10 puntos. Hace falta al menos 2,5 para pasar a la fase específica.</dd>
+ <dt>Fase específica</dt><dd>Prueba escrita en dos partes, obligatorias y eliminatorias, el mismo día.</dd>
+ <dt>Parte 1</dt><dd>Test de 50 preguntas de respuesta única, más 5 de reserva por si se anula alguna. Cada fallo resta un quinto de acierto. De 0 a 5 puntos; hay que llegar a 2,5. En 2025-26 lo superaron 76 aspirantes y la parte 2, 28.</dd>
+ <dt>Parte 2</dt><dd>Uno o varios supuestos prácticos sobre funciones de la asesoría y la acción educativa exterior, parte en el idioma del puesto. Dos horas. De 0 a 15; hay que llegar a 7,5.</dd>
+ <dt>Lectura pública</dt><dd>Quien supera la parte 1 lee la parte 2 ante la comisión, que puede preguntar hasta 20 minutos.</dd>
+ <dt>Fecha</dt><dd>La fija una resolución posterior a las listas de admitidos. En convocatorias anteriores la prueba fue en primavera.</dd>
+ </dl>
+ <h2>Fuentes</h2>
+ <ul>
+ <li><a href="https://www.boe.es/boe/dias/2026/10/31/pdfs/BOE-A-2026-22806.pdf">Convocatoria en el BOE (BOE-A-2026-22806)</a></li>
+ <li><a href="https://aee.educacionfpydeportes.gob.es/actualidad/noticias/2026/concursos-exterior-2026.html">Acción Educativa Exterior: convocatorias 2026</a></li>
+ <li><a href="https://aee.educacionfpydeportes.gob.es/en/recursos/publicaciones/guias/docentes-asesores.html">Guías "Docentes y asesores" por país</a></li>
+ <li><a href="https://www.educacionfpydeportes.gob.es/dam/jcr:8d7552c7-8b5b-4b37-b55f-df53ee0ce2b8/test-asesores-2026.pdf">Test oficial de asesores 2026</a> y <a href="https://www.educacionfpydeportes.gob.es/dam/jcr:b1ec26e8-a964-47df-8c0a-2c12feb94d21/respuestas-test-asesores-exterior2026.pdf">sus respuestas</a></li>
+ <li><a href="https://www.educacionfpydeportes.gob.es/dam/jcr:92430d24-4292-43c5-b1d3-d8c7556cd83d/criteriosvaloracionasesores-faseespec-fica.pdf">Criterios de valoración de la fase específica</a></li>
+ <li><a href="https://www.exteratest.es/convocatoria/asesores/2026/">Exteratest: convocatoria de asesores 2026</a></li>
+ <li><a href="https://anpecantabria.es/notices/175380/EXTERIOR--Asesores.-Pruebas,-soluciones-y-cuestionarios-de-Asesores-en-el-exterior-de-2023.-Fase-espec%C3%ADfica">Pruebas de asesores de 2023 con soluciones (ANPE)</a></li>
+ </ul>
+ <div class="row"><button class="btn alt" id="reset">Borrar mi progreso</button><span class="mute" id="rmsg"></span></div></div>`;
+ let armed=false;
+ $('#reset').onclick=()=>{if(!armed){armed=true;$('#rmsg').textContent='Pulsa otra vez para confirmar.';return}
+  S.xp=0;S.best=0;S.drafts={};STOPS.forEach(s=>S.stamps[s.id]={t:0,s:0});save();stats();renderStops();$('#rmsg').textContent='Progreso borrado.';armed=false};
+}
+function start(d){
+ load(d);
+ $('#stops').onclick=e=>{const b=e.target.closest('.stop');if(!b)return;S.stop=b.dataset.s;R=null;clearInterval(timer);save();renderStops();if(S.tab==='bases'||S.tab==='trib')setTab('test');else render()};
+ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
+ stats();renderStops();render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
