@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pasaporte de asesora</title>
-<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado.">
+<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior, con simulacro cronometrado del test. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -129,13 +129,13 @@ a{color:inherit}
     <div id="panel"></div>
   </section>
 </main>
-<p class="foot">Hecho para practicar. Las preguntas se basan en normativa pública; las cifras de la prueba proceden de convocatorias anteriores y conviene confirmarlas en la Resolución de 28 de octubre de 2026 (BOE de 31 de octubre).</p>
+<p class="foot">Hecho para practicar. Las reglas de la prueba y las plazas son las de la Resolución de 28 de octubre de 2026 (BOE de 31 de octubre); las preguntas son de práctica, basadas en normativa pública y en el anexo IV.</p>
 <script>
 {
 const STOPS=[
- {id:'bg',city:'Sofía',country:'Bulgaria',ord:'1ª opción',c:'var(--bg-i)',theme:'Marco normativo y administración',prog:'Secciones bilingües, Consejería de Educación en Bulgaria'},
- {id:'ca',city:'Ottawa',country:'Canadá',ord:'2ª opción',c:'var(--ca-i)',theme:'Programas de la acción educativa exterior',prog:'Profesores visitantes, ISA, auxiliares; Agregaduría en Canadá'},
- {id:'pl',city:'Varsovia',country:'Polonia',ord:'3ª opción',c:'var(--pl-i)',theme:'Lenguas, MCER, certificación y Europa',prog:'Secciones bilingües, formación del profesorado'}
+ {id:'bg',city:'Sofía',country:'Bulgaria',ord:'1ª opción',c:'var(--bg-i)',theme:'Legislación y servicio exterior',code:'60900413V01',lang:'inglés C1',esp:'Secundaria: Lengua Castellana y Literatura, Inglés o Informática. EOI: Español o Inglés.'},
+ {id:'ca',city:'Ottawa',country:'Canadá',ord:'2ª opción',c:'var(--ca-i)',theme:'Programas y presencia del Ministerio',code:'60900164V02 y V03',lang:'inglés C1',esp:'V02: Lengua Castellana y Literatura o Inglés (Secundaria), Español o Inglés (EOI). V03: Francés (Secundaria o EOI).'},
+ {id:'pl',city:'Varsovia',country:'Polonia',ord:'3ª opción',c:'var(--pl-i)',theme:'Lenguas, certificación y función asesora',code:'60900401V01',lang:'inglés C1 o polaco B2',esp:'Secundaria: Lengua, Geografía e Historia, Matemáticas, Física y Química, Biología y Geología, Francés, Inglés o Alemán. EOI: Alemán, Español, Francés, Inglés o Polaco.'}
 ];
 const Q=[
  ['bg','¿Qué norma regula con carácter general la acción educativa española en el exterior?',['Real Decreto 1027/1993, de 25 de junio','Real Decreto 1137/2002, de 31 de octubre','Ley Orgánica 8/1985 (LODE)','Ley 7/1991, de 21 de marzo'],'El RD 1027/1993 es la norma de cabecera: regula centros, secciones, agrupaciones, programas y la estructura (Consejerías, Agregadurías, asesorías). El RD 1137/2002 regula los DELE y la Ley 7/1991 crea el Instituto Cervantes.'],
@@ -151,6 +151,16 @@ const Q=[
  ['bg','¿Qué moneda usa Bulgaria desde el 1 de enero de 2026?',['El euro','El lev','El złoty','La corona'],'Bulgaria adoptó el euro el 1 de enero de 2026, sustituyendo al lev. Buen dato de contexto para la defensa oral.'],
  ['bg','El 24 de mayo se celebra en Bulgaria el día de…',['La educación, la cultura búlgaras y el alfabeto eslavo','La independencia','La unificación','La Constitución'],'El 24 de mayo honra a Cirilo y Metodio y al alfabeto cirílico; es una fecha muy presente en los centros educativos y una ocasión para actividades conjuntas con las secciones bilingües.'],
  ['bg','El alumnado de una sección bilingüe de español en Bulgaria que cumple los requisitos puede obtener…',['El título de Bachiller español además del título nacional','Solo un diploma de asistencia','Automáticamente el DELE C2','El título de Graduado en ESO'],'En el programa de secciones bilingües de Europa central y oriental, el alumnado que supera los requisitos obtiene el título de Bachiller del sistema español junto al de su país.'],
+ ['bg','¿Qué orden establece el procedimiento para la provisión por funcionarios docentes de vacantes en centros, programas y asesorías técnicas en el exterior?',['Orden ECD/531/2003, de 10 de marzo','Orden ECD/493/2004, de 23 de febrero','Orden EDU/3122/2010','Orden ECD/65/2015'],'La Orden ECD/531/2003 regula el procedimiento; la convocatoria remite a sus apartados duodécimo a decimocuarto para adscripción, revocación y reincorporación. Su artículo 6 hace las vacantes irrenunciables salvo razones excepcionales.'],
+ ['bg','¿Qué orden regula el régimen de permanencia y prórroga de asesores técnicos y personal docente en el exterior?',['Orden ECD/493/2004, de 23 de febrero','Orden ECD/531/2003, de 10 de marzo','Real Decreto 6/1995','Orden EDU/3122/2010'],'La Orden ECD/493/2004. Sus criterios de evaluación se usan también para quien ocupe una vacante en comisión de servicios.'],
+ ['bg','Las retribuciones del funcionariado destinado en el exterior, incluida la asignación por destino en el extranjero, se rigen por…',['El Real Decreto 6/1995, de 13 de enero','El Real Decreto 462/2002, de 24 de mayo','La Ley 2/2014','El Real Decreto 1138/2002'],'RD 6/1995. El RD 462/2002 regula las indemnizaciones por razón del servicio.'],
+ ['bg','¿Qué norma obliga a hacer un curso de formación específico antes de incorporarse al puesto en el exterior?',['La disposición adicional primera del Real Decreto 1138/2002','El artículo 122 de la Ley 39/2015','La Orden EDU/3122/2010','La Ley 7/1991'],'Lo dice la base octava de la convocatoria, remitiendo a la disposición adicional primera del RD 1138/2002.'],
+ ['bg','La Ley 25/2014, de Tratados y otros Acuerdos Internacionales, distingue tratados, acuerdos internacionales administrativos y…',['Acuerdos internacionales no normativos','Convenios de colaboración autonómicos','Contratos menores','Protocolos de actuación interna'],'Los acuerdos no normativos (como muchos memorandos de entendimiento) son instrumentos habituales en educación. Entra en el anexo IV, 4.11: instrumentos jurídicos para acuerdos educativos.'],
+ ['ca','Según la convocatoria, ¿quién establece las funciones y el régimen de trabajo del asesor técnico en el país?',['El Consejero o Consejera de Educación','El Instituto Cervantes','La autoridad educativa del país','La Inspección Central'],'Base undécima: las funciones y el régimen de trabajo los fija el Consejero o Consejera de Educación, en el marco de sus competencias. Además, participará en las actividades de proyección cultural que se le encomienden.'],
+ ['pl','El Marco de Referencia de la Competencia Digital Docente organiza la competencia en seis áreas. ¿Cuál es una de ellas?',['Empoderamiento del alumnado','Seguridad de redes corporativas','Programación avanzada','Gestión económica del centro'],'Las seis áreas: compromiso profesional, contenidos digitales, enseñanza y aprendizaje, evaluación y retroalimentación, empoderamiento del alumnado y desarrollo de la competencia digital del alumnado. Está en el anexo IV, 4.7.'],
+ ['pl','Para acreditar polaco B2 en esta convocatoria, además de los títulos españoles, vale el certificado…',['Państwowe Egzaminy Certyfikatowe z Języka Polskiego jako Obcego','Cambridge B2 First','DELE B2','TELC Deutsch B2'],'Anexo V: el certificado estatal de polaco como lengua extranjera. El puesto de Polonia admite inglés C1 o polaco B2.'],
+ ['pl','En la primera parte de la fase específica, cada respuesta errónea…',['Resta un quinto del valor de una correcta','Resta un tercio','No resta','Resta lo mismo que suma una correcta'],'Base quinta: hasta 60 preguntas, 60 minutos, una sola respuesta correcta y los errores restan 1/5. En blanco no resta.'],
+ ['pl','¿Qué puntuación mínima hay que lograr en la fase general para pasar a la específica?',['2,5 sobre 10','5 sobre 10','2 sobre 10','No hay mínimo'],'Base quinta A: fase general de 0 a 10, con un mínimo de 2,5. La nota final suma fase general y específica (hasta 30).'],
  ['ca','¿A quién se dirigen las Agrupaciones de Lengua y Cultura Españolas (ALCE)?',['Al alumnado hijo de residentes españoles en el exterior','A profesorado extranjero de español','A estudiantes universitarios Erasmus','A adultos extranjeros principiantes'],'Las ALCE ofrecen enseñanzas complementarias de lengua y cultura españolas a hijos de españoles residentes en el exterior, fuera del horario escolar.'],
  ['ca','Las enseñanzas complementarias de lengua y cultura españolas (ALCE) se ordenan por…',['La Orden EDU/3122/2010','El Real Decreto 1137/2002','La Ley 2/2014','La Orden ECD/65/2015'],'La Orden EDU/3122/2010 ordena las enseñanzas de las ALCE, con niveles referidos al MCER.'],
  ['ca','¿Qué son las International Spanish Academies (ISA)?',['Centros de EE. UU. y Canadá con programas de inmersión en español reconocidos por el Ministerio','Sedes del Instituto Cervantes','Centros de titularidad del Estado español','Escuelas oficiales de idiomas en el extranjero'],'Las ISA son centros de los sistemas educativos de EE. UU. y Canadá con programas de enseñanza en español, vinculados al Ministerio mediante convenio. Las asesorías les dan apoyo y formación.'],
@@ -176,12 +186,12 @@ const Q=[
  ['pl','¿Cuál de estas tareas NO es propia de una asesoría técnica en el exterior?',['Expedir títulos académicos oficiales','Diseñar y dar formación al profesorado','Elaborar materiales didácticos','Hacer seguimiento de programas como secciones bilingües o auxiliares'],'Los títulos los expide el Ministerio. La asesoría apoya programas, forma profesorado, elabora materiales y promueve la lengua y la cultura.']
 ];
 const CASES={
- bg:[{t:'Plan de acogida en una sección bilingüe',p:['En septiembre se incorporan tres docentes españoles nuevos a la sección bilingüe de un instituto de Sofía. La dirección búlgara señala problemas de coordinación del curso pasado: programaciones sin alinear con el currículo búlgaro y poca comunicación con las familias.','Diseña, como asesora técnica, un plan de acogida e integración para el profesorado y un protocolo de coordinación con la dirección del centro para el primer trimestre.'],x:[['Acogida práctica del profesorado (alojamiento, trámites, centro)','acogida|bienvenida|tramite|alojamiento|integracion'],['Alineación con el currículo búlgaro y el del título español','curricul|programacion|bachiller']],lang:'Redacta en el idioma del puesto un correo breve a la dirección del instituto proponiendo la primera reunión de coordinación.'},
-     {t:'Caída de matrícula en español',p:['Un instituto bilingüe de una ciudad de provincia ha perdido un tercio de solicitudes de ingreso en dos años. Las familias dudan del valor del español frente al inglés y al alemán.','Elabora un plan de promoción y un plan de actuación con las autoridades educativas búlgaras para recuperar la demanda.'],x:[['Análisis de causas con datos','dato|causa|encuesta|matricula|solicitud'],['Acciones de promoción (jornadas, redes, antiguos alumnos, DELE)','promocion|jornada|redes|antiguos|dele|difusion']],lang:'Redacta en el idioma del puesto un texto breve para las familias explicando las ventajas de la sección.'}],
- ca:[{t:'Formación para profesores visitantes e ISA',p:['Llegan a una provincia canadiense 25 profesores visitantes y hay 12 centros ISA con profesorado local de distinto nivel de español. Las distancias son enormes.','Diseña el plan anual de formación de la asesoría: detección de necesidades, modalidades, contenidos y evaluación.'],x:[['Detección de necesidades','necesidad|cuestionario|diagnost|encuesta'],['Modalidad híbrida o en línea por la distancia','linea|online|hibrid|virtual|plataforma|distancia']],lang:'Redacta en inglés o francés el anuncio de la primera sesión de formación para el profesorado local.'},
-     {t:'Un distrito quiere su primer programa en español',p:['Un distrito escolar de Ontario quiere abrir un programa de inmersión en español y pregunta cómo colaborar con el Ministerio español, incluida la posible vinculación a la red ISA.','Prepara la respuesta de la asesoría: pasos, recursos del Ministerio que se pueden ofrecer y acompañamiento durante el primer curso.'],x:[['Recursos del Ministerio (ISA, profesores visitantes, auxiliares, materiales)','isa|visitante|auxiliar|material|recurso'],['Acompañamiento y seguimiento del primer curso','acompan|seguimiento|visita|reunion']],lang:'Redacta en inglés o francés la respuesta inicial al responsable del distrito.'}],
- pl:[{t:'Jornadas para profesorado polaco de español',p:['La Consejería te encarga organizar unas jornadas de dos días para profesorado polaco de las secciones bilingües, centradas en la evaluación por competencias y en la mediación.','Diseña las jornadas: objetivos, programa, ponentes, logística y cómo medirás su impacto en el aula.'],x:[['Contenidos con base en el MCER y su Volumen complementario','mcer|marco comun|mediacion|volumen complementario|competencia'],['Medición del impacto en el aula, no solo satisfacción','impacto|aula|observacion|seguimiento']],lang:'Redacta en el idioma del puesto la invitación oficial a las jornadas.'},
-     {t:'Preparar las pruebas finales',p:['Los resultados de las pruebas para el título español han bajado en dos secciones bilingües polacas, sobre todo en expresión escrita, mientras el alumnado prepara también la matura.','Diseña un plan de apoyo: materiales, formación del profesorado, calendario compatible con la matura y evaluación de resultados.'],x:[['Compatibilidad con el calendario de la matura','matura|calendario|compatib'],['Materiales para la expresión escrita','material|escrit|redaccion|rubrica']],lang:'Redacta en el idioma del puesto una nota a las direcciones de los centros con el calendario del plan.'}]
+ bg:[{t:'Plan de acogida en una sección bilingüe',p:['En septiembre se incorporan tres docentes españoles nuevos a la sección bilingüe de un instituto de Sofía. La dirección búlgara señala problemas de coordinación del curso pasado: programaciones sin alinear con el currículo búlgaro y poca comunicación con las familias.','Diseña, como asesora técnica, un plan de acogida e integración para el profesorado y un protocolo de coordinación con la dirección del centro para el primer trimestre.'],x:[['Acogida práctica del profesorado (alojamiento, trámites, centro)','acogida|bienvenida|tramite|alojamiento|integracion'],['Alineación con el currículo búlgaro y el del título español','curricul|programacion|bachiller']],lang:'Redacta en inglés un correo breve a la dirección del instituto proponiendo la primera reunión de coordinación.'},
+     {t:'Caída de matrícula en español',p:['Un instituto bilingüe de una ciudad de provincia ha perdido un tercio de solicitudes de ingreso en dos años. Las familias dudan del valor del español frente al inglés y al alemán.','Elabora un plan de promoción y un plan de actuación con las autoridades educativas búlgaras para recuperar la demanda.'],x:[['Análisis de causas con datos','dato|causa|encuesta|matricula|solicitud'],['Acciones de promoción (jornadas, redes, antiguos alumnos, DELE)','promocion|jornada|redes|antiguos|dele|difusion']],lang:'Redacta en inglés un texto breve para las familias explicando las ventajas de la sección.'}],
+ ca:[{t:'Formación para profesores visitantes e ISA',p:['Llegan a una provincia canadiense 25 profesores visitantes y hay 12 centros ISA con profesorado local de distinto nivel de español. Las distancias son enormes.','Diseña el plan anual de formación de la asesoría: detección de necesidades, modalidades, contenidos y evaluación.'],x:[['Detección de necesidades','necesidad|cuestionario|diagnost|encuesta'],['Modalidad híbrida o en línea por la distancia','linea|online|hibrid|virtual|plataforma|distancia']],lang:'Redacta en inglés el anuncio de la primera sesión de formación para el profesorado local.'},
+     {t:'Un distrito quiere su primer programa en español',p:['Un distrito escolar de Ontario quiere abrir un programa de inmersión en español y pregunta cómo colaborar con el Ministerio español, incluida la posible vinculación a la red ISA.','Prepara la respuesta de la asesoría: pasos, recursos del Ministerio que se pueden ofrecer y acompañamiento durante el primer curso.'],x:[['Recursos del Ministerio (ISA, profesores visitantes, auxiliares, materiales)','isa|visitante|auxiliar|material|recurso'],['Acompañamiento y seguimiento del primer curso','acompan|seguimiento|visita|reunion']],lang:'Redacta en inglés la respuesta inicial al responsable del distrito.'}],
+ pl:[{t:'Jornadas para profesorado polaco de español',p:['La Consejería te encarga organizar unas jornadas de dos días para profesorado polaco de las secciones bilingües, centradas en la evaluación por competencias y en la mediación.','Diseña las jornadas: objetivos, programa, ponentes, logística y cómo medirás su impacto en el aula.'],x:[['Contenidos con base en el MCER y su Volumen complementario','mcer|marco comun|mediacion|volumen complementario|competencia'],['Medición del impacto en el aula, no solo satisfacción','impacto|aula|observacion|seguimiento']],lang:'Redacta en inglés o en polaco (el idioma que acredites) la invitación oficial a las jornadas.'},
+     {t:'Preparar las pruebas finales',p:['Los resultados de las pruebas para el título español han bajado en dos secciones bilingües polacas, sobre todo en expresión escrita, mientras el alumnado prepara también la matura.','Diseña un plan de apoyo: materiales, formación del profesorado, calendario compatible con la matura y evaluación de resultados.'],x:[['Compatibilidad con el calendario de la matura','matura|calendario|compatib'],['Materiales para la expresión escrita','material|escrit|redaccion|rubrica']],lang:'Redacta en inglés o en polaco (el idioma que acredites) una nota a las direcciones de los centros con el calendario del plan.'}]
 };
 const BASE=[['Contexto y diagnóstico de la situación','contexto|diagnost|situacion de partida|analisis'],['Marco normativo citado con precisión','1027/1993|real decreto|orden |normativa|lomloe|ley '],['Objetivos concretos y medibles','objetivo'],['Actuaciones con responsables','actuacion|actividad|responsable|medida'],['Temporalización realista','temporaliz|calendario|cronograma|trimestre|septiembre|semana'],['Coordinación con Consejería y autoridades locales','consejer|agregadur|autoridad|coordinac|direccion'],['Evaluación con indicadores','evaluac|indicador|seguimiento'],['Recursos y presupuesto','recurso|presupuesto|material|coste']];
 const TRIB=[
@@ -196,6 +206,9 @@ const TRIB=[
  ['¿Cómo atenderías la diversidad del alumnado en un programa de español en el exterior?',['DUA y adaptación de materiales','Distintos niveles de partida','Ejemplo de tu práctica docente']],
  ['¿Qué sabes de la estructura de la acción educativa exterior?',['RD 1027/1993 y su modificación','Consejerías, Agregadurías, asesorías','Principales programas']],
  ['¿Cómo te coordinarías con el Instituto Cervantes y otros organismos españoles en el país?',['Funciones de cada uno','Actividades conjuntas','Evitar duplicidades']],
+ ['In English: why do you want to be an education adviser in Bulgaria, and what would you bring to the post?',['Motivación por el país y por el puesto (anexo III, 3.1)','Un ejemplo concreto de tu experiencia','Fluidez y corrección antes que frases memorizadas']],
+ ['In English: how would you present the Spanish bilingual sections programme to a Polish head teacher?',['Beneficios para el centro y el alumnado','Doble titulación','Tono institucional y breve']],
+ ['In English: describe a training session you would run for teachers in Canadian ISA schools.',['Objetivo y destinatarios','Formato a distancia por las distancias del país','Cómo medirías el impacto']],
  ['Si tuvieras que elegir una sola mejora para el programa del país, ¿cuál sería y cómo la medirías?',['Concreción','Viabilidad','Indicador claro']]
 ];
 const KEY='pasaporte-asesora-v1';
@@ -217,7 +230,7 @@ function renderStops(){
  $('#stops').innerHTML=STOPS.map(s=>{const st=S.stamps[s.id],t=st.t>=2.5,u=st.s>=7.5,cls=t&&u?'done':(t||u?'half':'');
   return `<button class="stop" data-s="${s.id}" aria-pressed="${S.stop===s.id}" style="--c:${s.c}">
   <span class="stamp ${cls} ${popId===s.id?'pop':''}" style="--c:${s.c}"><b>${s.city}</b><i>${s.country}<br>${t&&u?'Sellado':s.ord}</i></span>
-  <span class="sinfo"><h3>${s.country}</h3><p>${s.theme}. ${s.prog}.</p>
+  <span class="sinfo"><h3>${s.country}</h3><p>${s.theme}. Plaza ${s.code}, ${s.lang}.</p>
   <span class="meter"><span>Test</span><span class="bar"><span style="width:${st.t/5*100}%"></span></span><em>${fmt(st.t)}/5</em></span>
   <span class="meter"><span>Supuesto</span><span class="bar"><span style="width:${st.s/15*100}%"></span></span><em>${fmt(st.s)}/15</em></span></span></button>`}).join('');
  popId=null;
@@ -226,55 +239,68 @@ function setTab(t){S.tab=t;document.querySelectorAll('#tabs button').forEach(b=>
 function render(){({test:testIntro,sup:supIntro,trib:tribView,bases:basesView})[S.tab]()}
 /* ---------- Test ---------- */
 function testIntro(){
- if(R&&R.stop===S.stop&&R.i<R.qs.length)return qView();
+ if(R&&(R.mix||R.stop===S.stop)&&R.i<R.qs.length){if(R.mix){clearInterval(timer);timer=setInterval(tick,1000)}return qView()}
  const s=stop(),n=Q.filter(q=>q[0]===s.id).length;
  $('#panel').innerHTML=`<h2>Escala ${s.city}: ${s.theme}</h2>
- <p class="mute">10 preguntas de un banco de ${n}, 45 segundos cada una. Como en la prueba real, se puntúa de 0 a 5, se aprueba con 2,5 y cada fallo resta un quinto de acierto: si dudas, deja en blanco. Tienes un comodín 50/50 por ronda.</p>
+ <p class="mute">10 preguntas de un banco de ${n}, 45 segundos cada una. Como en la prueba real (hasta 60 preguntas en 60 minutos), se puntúa de 0 a 5, se aprueba con 2,5 y cada fallo resta un quinto de acierto: si dudas, deja en blanco. Tienes un comodín 50/50 por ronda.</p>
  <label class="tg"><input type="checkbox" id="pen" ${S.pen?'checked':''}> Restar 1/5 por fallo, como en la prueba oficial</label>
- <div class="row" style="margin-top:12px"><button class="btn" id="go">Despegar</button><button class="btn alt" id="mix">Simulacro mixto: ${Q.length} preguntas</button><span class="mute">Mejor nota aquí: ${fmt(S.stamps[s.id].t)}/5</span></div>`;
+ <div class="row" style="margin-top:12px"><button class="btn" id="go">Despegar</button><button class="btn alt" id="mix">Simulacro: ${Math.min(60,Q.length)} preguntas, ${Math.min(60,Q.length)} min</button><span class="mute">Mejor nota aquí: ${fmt(S.stamps[s.id].t)}/5</span></div>`;
  $('#pen').onchange=e=>{S.pen=e.target.checked;save()};
  $('#go').onclick=()=>startRound(false);$('#mix').onclick=()=>startRound(true);
 }
 function startRound(mix){
- mix=mix===true;
- const qs=(mix?shuffle(Q):shuffle(Q.filter(q=>q[0]===S.stop)).slice(0,10)).map(q=>({q:q[1],o:shuffle(q[2].map((t,i)=>({t,ok:i===0}))),e:q[3]}));
- R={stop:S.stop,mix,qs,i:0,ok:0,bad:0,streak:0,fifty:true,ans:null};qView();
+ mix=mix===true;clearInterval(timer);
+ const pool=mix?shuffle(Q).slice(0,60):shuffle(Q.filter(q=>q[0]===S.stop)).slice(0,10);
+ const qs=pool.map(q=>({q:q[1],o:shuffle(q[2].map((t,i)=>({t,ok:i===0}))),e:q[3]}));
+ R={stop:S.stop,mix,qs,i:0,ok:0,bad:0,streak:0,fifty:!mix,ans:null,log:[],T:mix?qs.length*60:45,left:0};
+ if(mix){R.left=R.T;timer=setInterval(tick,1000)}
+ qView();
+}
+function tick(){
+ if(!R){clearInterval(timer);return}
+ R.left--;const b=$('#tb');if(b)b.style.width=(Math.max(0,R.left)/R.T*100)+'%';const c=$('#tl');if(c)c.textContent=R.mix?mmss(Math.max(0,R.left)):R.left+' s';
+ if(R.left<=0){if(R.mix){clearInterval(timer);endRound()}else answer(-1)}
 }
 function qView(){
- const q=R.qs[R.i];R.ans=null;R.left=45;R.gone=[];
- drawQ();clearInterval(timer);
- timer=setInterval(()=>{R.left--;const b=$('#tb');if(b)b.style.width=(R.left/45*100)+'%';const c=$('#tl');if(c)c.textContent=R.left+' s';if(R.left<=0)answer(-1)},1000);
+ R.ans=null;R.gone=[];
+ if(!R.mix){R.left=45;clearInterval(timer);timer=setInterval(tick,1000)}
+ drawQ();
 }
 function drawQ(){
  const q=R.qs[R.i],done=R.ans!==null;
- $('#panel').innerHTML=`<div class="qhead"><span>Pregunta ${R.i+1} de ${R.qs.length}</span><span>Aciertos ${R.ok} · Racha ${R.streak}</span><span id="tl">${done?'':R.left+' s'}</span></div>
- <div class="timer"><span id="tb" style="width:${done?0:R.left/45*100}%"></span></div>
+ $('#panel').innerHTML=`<div class="qhead"><span>${R.mix?'Simulacro: ':''}Pregunta ${R.i+1} de ${R.qs.length}</span><span>${R.mix?'Respondidas '+R.log.length:'Aciertos '+R.ok+' · Racha '+R.streak}</span><span id="tl">${done?'':(R.mix?mmss(R.left):R.left+' s')}</span></div>
+ <div class="timer"><span id="tb" style="width:${done?0:R.left/R.T*100}%"></span></div>
  <p class="q">${q.q}</p>
  <div class="opts">${q.o.map((o,i)=>{let c='';if(done){if(o.ok)c='right';else if(i===R.ans)c='wrong'}else if(R.gone.includes(i))c='gone';
   return `<button class="opt ${c}" data-i="${i}" ${done||R.gone.includes(i)?'disabled':''}><b>${'ABCD'[i]}</b><span>${o.t}</span></button>`}).join('')}</div>
  ${done?`<div class="expl"><strong>${R.ans>=0&&q.o[R.ans].ok?'¡Correcto!':R.ans<0?'Se acabó el tiempo':'No era esa'}</strong>${q.e}</div>
  <div class="row" style="margin-top:14px"><button class="btn" id="nx">${R.i+1<R.qs.length?'Siguiente':'Ver resultado'}</button></div>`
- :`<div class="row" style="margin-top:14px"><button class="btn alt" id="ff" ${R.fifty?'':'disabled'}>Comodín 50/50</button><button class="btn alt" id="sk">En blanco</button></div>`}`;
+ :`<div class="row" style="margin-top:14px">${R.mix?'':`<button class="btn alt" id="ff" ${R.fifty?'':'disabled'}>Comodín 50/50</button>`}<button class="btn alt" id="sk">En blanco</button>${R.mix?'<button class="btn alt" id="fin">Entregar</button>':''}</div>`}`;
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
  if(done)$('#nx').onclick=()=>{R.i++;R.i<R.qs.length?qView():endRound()};
- else{$('#ff').onclick=fifty;$('#sk').onclick=()=>answer(-1)}
+ else{const f=$('#ff');if(f)f.onclick=fifty;$('#sk').onclick=()=>answer(-1);const e=$('#fin');if(e)e.onclick=()=>{clearInterval(timer);endRound()}}
 }
 function fifty(){const q=R.qs[R.i];R.fifty=false;R.gone=shuffle(q.o.map((o,i)=>o.ok?-1:i).filter(i=>i>=0)).slice(0,2);drawQ()}
 function answer(i){
- if(R.ans!==null)return;clearInterval(timer);R.ans=i;const q=R.qs[R.i];
+ if(!R||R.ans!==null)return;const q=R.qs[R.i];
  if(i>=0&&q.o[i].ok){R.ok++;R.streak++;S.xp+=10+(R.streak>=3?5:0);S.best=Math.max(S.best,R.streak)}
  else{if(i>=0)R.bad++;R.streak=0}
- save();stats();drawQ();
+ save();stats();
+ if(R.mix){R.log.push({q,i});R.i++;if(R.i<R.qs.length)qView();else{clearInterval(timer);endRound()}return}
+ clearInterval(timer);R.ans=i;drawQ();
 }
 function endRound(){
+ if(!R)return;clearInterval(timer);
  const n=R.qs.length,sc=Math.max(0,(R.ok-(S.pen?R.bad/5:0))*5/n),st=S.stamps[R.stop],was=st.t>=2.5&&st.s>=7.5;
  if(!R.mix)st.t=Math.max(st.t,Math.round(sc*100)/100);const pass=sc>=2.5;
- if(pass)S.xp+=30;if(!was&&st.t>=2.5&&st.s>=7.5)popId=R.stop;
+ if(pass)S.xp+=R.mix?60:30;if(!R.mix&&!was&&st.t>=2.5&&st.s>=7.5)popId=R.stop;
  save();stats();renderStops();
- $('#panel').innerHTML=`<div class="result"><div class="mute">${R.mix?'Nota del simulacro mixto':'Nota de la ronda en '+stop().city}</div><div class="big">${fmt(sc)}<span style="font-size:.4em">/5</span></div>
+ const miss=R.mix?R.log.filter(x=>x.i<0||!x.q.o[x.i].ok).map(x=>x.q).concat(R.qs.slice(R.log.length)):[];
+ $('#panel').innerHTML=`<div class="result"><div class="mute">${R.mix?'Nota del simulacro':'Nota de la ronda en '+stop().city}</div><div class="big">${fmt(sc)}<span style="font-size:.4em">/5</span></div>
  <p><span class="pill ${pass?'ok':'bad'}">${pass?'Parte 1 superada':'Aún no llegas al 2,5'}</span></p>
- <p class="mute">${R.ok} aciertos, ${R.bad} fallos, ${n-R.ok-R.bad} en blanco. ${R.mix?(pass?'Buen nivel global. Los sellos se ganan en cada escala.':'Repasa las explicaciones y prueba escala por escala.'):pass?(st.s>=7.5?'Escala sellada.':'Ahora el supuesto práctico para sellar la escala.'):'Repasa las explicaciones y vuelve a intentarlo.'}</p>
- <div class="row" style="justify-content:center"><button class="btn" id="again">Otra ronda</button>${pass&&!R.mix&&st.s<7.5?'<button class="btn alt" id="toSup">Ir al supuesto</button>':''}</div></div>`;
+ <p class="mute">${R.ok} aciertos, ${R.bad} fallos, ${n-R.ok-R.bad} en blanco${R.mix?', en '+mmss(R.T-Math.max(0,R.left)):''}. ${R.mix?(pass?'Buen nivel global. Los sellos se ganan en cada escala.':'Repasa abajo y practica escala por escala.'):pass?(st.s>=7.5?'Escala sellada.':'Ahora el supuesto práctico para sellar la escala.'):'Repasa las explicaciones y vuelve a intentarlo.'}</p>
+ <div class="row" style="justify-content:center"><button class="btn" id="again">${R.mix?'Otro simulacro':'Otra ronda'}</button>${pass&&!R.mix&&st.s<7.5?'<button class="btn alt" id="toSup">Ir al supuesto</button>':''}</div></div>
+ ${miss.length?`<h2 style="margin-top:20px">Para repasar (${miss.length})</h2>${miss.map(q=>`<div class="expl"><strong>${q.q}</strong>Correcta: ${q.o.find(o=>o.ok).t}. ${q.e}</div>`).join('')}`:''}`;
  const m=R.mix;R=null;$('#again').onclick=()=>startRound(m);const g=$('#toSup');if(g)g.onclick=()=>setTab('sup');
 }
 /* ---------- Supuesto ---------- */
@@ -282,7 +308,7 @@ function supIntro(){
  const s=stop(),cs=CASES[s.id],k=S.drafts[s.id+'_k']||0,c=cs[k],key=s.id+k;
  const items=BASE.concat(c.x).concat([['Parte en idioma: '+c.lang,'']]);
  $('#panel').innerHTML=`<h2>Supuesto práctico en ${s.city}</h2>
- <p class="mute">En la prueba real se proponen uno o varios supuestos sobre funciones de la asesoría, con dos horas y parte en el idioma del puesto. Se puntúa de 0 a 15 y se aprueba con 7,5. Después se lee ante la comisión.</p>
+ <p class="mute">En la prueba real se proponen uno o varios supuestos sobre las funciones de la asesoría y la acción educativa exterior, en dos horas, y puede incluir redactar un texto en uno de los idiomas acreditados para el puesto. Se puntúa de 0 a 15 y se aprueba con 7,5. Después se lee ante la comisión.</p>
  <div class="row"><select id="cs" aria-label="Supuesto">${cs.map((x,i)=>`<option value="${i}" ${i==k?'selected':''}>${x.t}</option>`).join('')}</select>
  <select id="dur" aria-label="Tiempo"><option value="7200">2 horas (real)</option><option value="1800">Sprint de 30 min</option><option value="600">Esquema de 10 min</option></select>
  <button class="btn alt" id="st">Iniciar reloj</button><span class="clock" id="clk">--:--</span></div>
@@ -314,7 +340,7 @@ function supIntro(){
 function tribView(){
  let i=Math.floor(Math.random()*TRIB.length),left=120;
  const draw=()=>{const q=TRIB[i];
- $('#panel').innerHTML=`<h2>Ante la comisión</h2><p class="mute">Tras leer el supuesto, la comisión puede preguntarte durante un máximo de 20 minutos. Responde en voz alta en unos 2 minutos y luego mira las pistas.</p>
+ $('#panel').innerHTML=`<h2>Ante la comisión</h2><p class="mute">Tras leer el supuesto, la comisión puede preguntarte hasta 20 minutos sobre su contenido y sobre tu perfil y su adecuación al puesto, en parte en el idioma acreditado. Responde en voz alta en unos 2 minutos y luego mira las pistas.</p>
  <div class="card"><p class="q" style="margin:0">${q[0]}</p><div class="row" style="margin-top:14px"><span class="clock" id="tc">${mmss(left)}</span><button class="btn" id="tgo">Responder</button><button class="btn alt" id="tnx">Otra pregunta</button><button class="btn alt" id="th">Ver pistas</button></div><ul class="hints" id="hl" hidden>${q[1].map(h=>`<li>${h}</li>`).join('')}</ul></div>`;
  $('#tgo').onclick=()=>{clearInterval(tribT);left=120;tribT=setInterval(()=>{left--;const e=$('#tc');if(!e){clearInterval(tribT);return}e.textContent=left>0?mmss(left):'Cierra la idea';if(left<=0){clearInterval(tribT);S.xp+=5;save();stats()}},1000)};
  $('#tnx').onclick=()=>{clearInterval(tribT);left=120;let j;do{j=Math.floor(Math.random()*TRIB.length)}while(j===i);i=j;draw()};
@@ -323,27 +349,39 @@ function tribView(){
 }
 /* ---------- Bases ---------- */
 function basesView(){
+ const A4=[['1. Legislación básica del sistema educativo y del servicio exterior',['Principios, estructura y administración del sistema educativo','Organización y funcionamiento de los centros docentes','Aspectos curriculares de las enseñanzas no universitarias','Ley del servicio exterior']],
+ ['2. Aspectos generales de la acción educativa exterior',['Estructura orgánica del Ministerio y funciones de sus órganos en la acción exterior','Organización de las enseñanzas: los programas de actuación','Normativa específica de la acción educativa en el exterior','El Instituto Cervantes: fines, organización, recursos y promoción del español','Los diplomas de español como lengua extranjera','Convalidaciones y homologaciones de estudios del país','El idioma español en el mundo']],
+ ['3. Situación específica del país solicitado',['Características socioeducativas y culturales','Sistema educativo','Centros educativos: niveles, organización, red de centros','El español en el país y en su sistema educativo','Presencia institucional del Ministerio en el país']],
+ ['4. La función asesora en el exterior',['Metodología y recursos para enseñar español como lengua extranjera','Estrategias de promoción y apoyo del español en el ámbito del puesto','Herramientas y criterios de planificación operativa','Plan anual de formación del profesorado de español no universitario','Propuesta curricular de ELE o de materias no lingüísticas en español','Centros de recursos: organización, funcionamiento y fondos','Competencia digital según el Marco común de competencia digital docente','Diseño y gestión de proyectos educativos y culturales','Herramientas digitales comunes: registro y firma electrónica, certificado, almacenamiento, formularios','Criterios para materiales didácticos de calidad','Instrumentos jurídicos para acuerdos educativos']]];
+ const BAR=[['Cuerpo de catedráticos y servicios docentes','2,5'],['Valoración del trabajo: cargos, puestos en la Administración, programas y proyectos','2,5'],['Formación: acción exterior, didáctica del español, TIC','3'],['Méritos académicos: doctorado, máster, grados, idiomas','2']];
  $('#panel').innerHTML=`<div class="bases"><h2>Cómo es la prueba</h2>
- <p class="mute">Resumen de convocatorias anteriores y de la de 2026. Confirma cada dato en las bases oficiales.</p>
+ <p class="mute">Según la Resolución de 28 de octubre de 2026 (BOE de 31 de octubre), para el curso 2027-28.</p>
  <dl>
- <dt>Convocatoria vigente</dt><dd>Resolución de 28 de octubre de 2026 (BOE de 31 de octubre): 19 puestos de asesoría técnica, con plazas en Bulgaria, Canadá y Polonia, entre otros países. Solicitudes del 3 al 24 de noviembre de 2026.</dd>
- <dt>Requisito de idioma</dt><dd>Acreditar el nivel del idioma, o de uno de los idiomas, que el anexo I fija para cada puesto.</dd>
- <dt>Fase general</dt><dd>Méritos según baremo, sobre 10 puntos. Hace falta al menos 2,5 para pasar a la fase específica.</dd>
- <dt>Fase específica</dt><dd>Prueba escrita en dos partes, obligatorias y eliminatorias, el mismo día.</dd>
- <dt>Parte 1</dt><dd>Test de 50 preguntas de respuesta única, más 5 de reserva por si se anula alguna. Cada fallo resta un quinto de acierto. De 0 a 5 puntos; hay que llegar a 2,5. En 2025-26 lo superaron 76 aspirantes y la parte 2, 28.</dd>
- <dt>Parte 2</dt><dd>Uno o varios supuestos prácticos sobre funciones de la asesoría y la acción educativa exterior, parte en el idioma del puesto. Dos horas. De 0 a 15; hay que llegar a 7,5.</dd>
- <dt>Lectura pública</dt><dd>Quien supera la parte 1 lee la parte 2 ante la comisión, que puede preguntar hasta 20 minutos.</dd>
- <dt>Fecha</dt><dd>La fija una resolución posterior a las listas de admitidos. En convocatorias anteriores la prueba fue en primavera.</dd>
+ <dt>Requisitos</dt><dd>Tres años como funcionaria de carrera en activo en el cuerpo desde el que participa, especialidad exigida para la plaza y el idioma del anexo I acreditado.</dd>
+ <dt>Fase general</dt><dd>Méritos de 0 a 10. Hay que llegar a 2,5 para hacer la prueba.</dd>
+ <dt>Fecha</dt><dd>Se anuncia en la web del Ministerio con al menos diez días naturales de antelación, tras la fase general.</dd>
+ <dt>Parte 1</dt><dd>Hasta 60 preguntas de opción múltiple, teóricas y de competencias transversales, sobre el anexo IV. Una sola correcta; los fallos restan un quinto. 60 minutos. De 0 a 5; mínimo 2,5.</dd>
+ <dt>Parte 2</dt><dd>Mismo día. Uno o varios supuestos prácticos sobre las funciones de la asesoría y la acción exterior; puede incluir un texto en uno de los idiomas acreditados. Dos horas. De 0 a 15; mínimo 7,5.</dd>
+ <dt>Lectura pública</dt><dd>Quien supera la parte 1 lee la parte 2 ante la Comisión de Selección, que pregunta hasta 20 minutos sobre el contenido, el perfil y su adecuación al puesto, en parte en el idioma acreditado.</dd>
+ <dt>Nota final</dt><dd>Fase general más fase específica. Empates: primero la específica, después la general.</dd>
+ <dt>Si obtiene plaza</dt><dd>Curso de formación previo obligatorio. Las vacantes son irrenunciables salvo razones excepcionales.</dd>
  </dl>
- <h2>Fuentes</h2>
+ <h2>Las tres plazas de su ruta</h2>
+ <div class="scroll"><table class="stack" style="width:100%;border-collapse:collapse;margin:10px 0 18px"><thead><tr><th style="text-align:left">País</th><th style="text-align:left">Código</th><th style="text-align:left">Idioma</th><th style="text-align:left">Especialidades</th></tr></thead><tbody>
+ ${STOPS.map(x=>`<tr style="border-top:1px solid var(--line)"><td style="padding:8px 6px 8px 0;font-weight:700">${x.country}</td><td style="padding:8px 6px;white-space:nowrap">${x.code}</td><td style="padding:8px 6px">${x.lang}</td><td style="padding:8px 0 8px 6px">${x.esp}</td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="mute">Las asesorías de Canadá dependen de la Agregaduría de Educación en Canadá, y esta de la Consejería en Estados Unidos y Canadá. Solo se pueden pedir plazas de la propia especialidad.</p>
+ <h2>Baremo de la fase general</h2>
+ ${BAR.map(b=>`<div class="meter" style="grid-template-columns:minmax(0,1fr) 6em 2.5em;font-size:15px;margin:8px 0"><span>${b[0]}</span><span class="bar"><span style="width:${parseFloat(b[1].replace(',','.'))/3*100}%;--c:var(--gold)"></span></span><em>${b[1]}</em></div>`).join('')}
+ <h2 style="margin-top:18px">Contenidos del anexo IV</h2>
+ ${A4.map(b=>`<details><summary style="font-weight:700;min-height:44px;padding:8px 0;cursor:pointer">${b[0]}</summary><ul>${b[1].map(t=>`<li>${t}</li>`).join('')}</ul></details>`).join('')}
+ <h2 style="margin-top:18px">Fuentes</h2>
  <ul>
  <li><a href="https://www.boe.es/boe/dias/2026/10/31/pdfs/BOE-A-2026-22806.pdf">Convocatoria en el BOE (BOE-A-2026-22806)</a></li>
- <li><a href="https://aee.educacionfpydeportes.gob.es/actualidad/noticias/2026/concursos-exterior-2026.html">Acción Educativa Exterior: convocatorias 2026</a></li>
- <li><a href="https://aee.educacionfpydeportes.gob.es/en/recursos/publicaciones/guias/docentes-asesores.html">Guías "Docentes y asesores" por país</a></li>
  <li><a href="https://www.educacionfpydeportes.gob.es/dam/jcr:8d7552c7-8b5b-4b37-b55f-df53ee0ce2b8/test-asesores-2026.pdf">Test oficial de asesores 2026</a> y <a href="https://www.educacionfpydeportes.gob.es/dam/jcr:b1ec26e8-a964-47df-8c0a-2c12feb94d21/respuestas-test-asesores-exterior2026.pdf">sus respuestas</a></li>
- <li><a href="https://www.educacionfpydeportes.gob.es/dam/jcr:92430d24-4292-43c5-b1d3-d8c7556cd83d/criteriosvaloracionasesores-faseespec-fica.pdf">Criterios de valoración de la fase específica</a></li>
+ <li><a href="https://www.educacionfpydeportes.gob.es/contenidos/profesorado/no-universitarios/funcionarios-docentes/concurso.html">Página del concurso en el Ministerio (listas y fecha de la prueba)</a></li>
+ <li><a href="https://aee.educacionfpydeportes.gob.es/en/recursos/publicaciones/guias/docentes-asesores.html">Guías "Docentes y asesores" por país</a></li>
  <li><a href="https://www.exteratest.es/convocatoria/asesores/2026/">Exteratest: convocatoria de asesores 2026</a></li>
- <li><a href="https://anpecantabria.es/notices/175380/EXTERIOR--Asesores.-Pruebas,-soluciones-y-cuestionarios-de-Asesores-en-el-exterior-de-2023.-Fase-espec%C3%ADfica">Pruebas de asesores de 2023 con soluciones (ANPE)</a></li>
  </ul>
  <div class="row"><button class="btn alt" id="reset">Borrar mi progreso</button><span class="mute" id="rmsg"></span></div></div>`;
  let armed=false;
