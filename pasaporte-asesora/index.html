@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pasaporte de asesora</title>
-<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior, con simulacro cronometrado del test y los exámenes oficiales de 2022 a 2026 con sus plantillas. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado.">
+<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior, con simulacro cronometrado del test y los exámenes oficiales de 2022 a 2026 con sus plantillas, en modo real o en modo estudio con pistas, teoría y explicación de cada opción. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -111,6 +111,16 @@ a{color:inherit}
 .trow:hover{background:var(--soft)}
 .trow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr) 5em 2em;font-size:14px}}
+.ibtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:var(--page);font:italic 800 22px/1 Georgia,serif;color:var(--ink);flex:none}
+.ibtn[aria-expanded=true]{background:var(--gold);color:#1c1216}
+.qline{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.info{border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:color-mix(in srgb,var(--gold) 8%,var(--page))}
+.info h3{margin:0 0 4px;font-size:16px}
+.info p{margin:4px 0 8px;font-size:15px}
+.info ul{margin:4px 0 8px;padding-left:20px;font-size:15px}
+.ai{white-space:pre-line}
+.opt.why{outline:3px solid var(--gold);outline-offset:2px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
 .foot{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:#e7c3cc;font-size:13px}
 </style>
 </head>
@@ -242,6 +252,40 @@ const OFFCASES=[
  {t:'Oficial 2023: DAFO de un programa del país',p:['Primera parte. En uno de los idiomas de la vacante pedida en primer lugar: texto de 100 a 120 palabras para anunciar en la web de la Consejería la publicación de una convocatoria de un programa de la acción educativa exterior.','Segunda parte. Evalúe una acción o programa de apoyo y promoción de la lengua y la cultura españolas que el Ministerio desarrolla en el país de su primera opción y que crea mejorable, con un máximo de tres parámetros en cada apartado: debilidades, amenazas, fortalezas y oportunidades.','Proponga una acción o programa complementario para compensar las debilidades y amenazas, con líneas de mejora y actuaciones. Redacte un breve informe con el análisis, las conclusiones y la propuesta, justificada, apoyándose si hace falta en informes de organismos nacionales o multilaterales.','Consideraciones de la comisión: evitar introducciones sobre legislación general; se valora especialmente el análisis, la síntesis y unas conclusiones claras y relevantes.'],items:[['Texto de 100 a 120 palabras en el idioma para la web de la Consejería',''],['Programa concreto del país, mejorable','programa|auxiliar|seccion|alce|isa|visitante'],['DAFO: hasta tres debilidades, amenazas, fortalezas y oportunidades','debilidad|amenaza|fortaleza|oportunidad|dafo'],['Acción complementaria con líneas de mejora y actuaciones','mejora|complementari|actuacion'],['Informe breve con conclusiones y justificación','conclusion|informe|justific'],['Apoyo en informes nacionales o multilaterales','ocde|pisa|unesco|eurydice|consejo de europa|eurostat'],['Sin introducción legislativa general; análisis y síntesis','']]},
  {t:'Oficial 2022: poner en marcha una iniciativa',p:['Sin contextualizar en ningún país. Como asesora en una Consejería, promueva solo una iniciativa: a) prácticas de estudiantes de una universidad española en la Consejería; b) una nueva aula ALCE, ampliando una existente, mediante convenio con las autoridades locales; c) reorientar un centro de recursos para darle más actividad e impacto; d) implantar un programa que no existe en el país: profesorado visitante, auxiliares de conversación españoles o secciones españolas en centros de otros Estados u organismos internacionales.','Parte 1. Planificación general: cronograma; interlocutores del país y equipo interno con reparto de tareas; líneas de actuación; seguimiento y medición del impacto. Parte 2. Desarrolle en detalle solo uno de esos aspectos.','Parte 3. Elija una situación y explique cómo la resolvería: las autoridades con las que debe trabajar son reacias y evitan reunirse con usted; o, ya en marcha, surgen problemas de comunicación entre dos actores clave que ponen en peligro el proyecto.','Parte 4. En uno de los idiomas de las vacantes: dos preguntas frecuentes, con sus respuestas, para el documento FAQ de la web de la Consejería.'],items:[['Una sola iniciativa, sin contextualizar en un país',''],['Cronograma de actuaciones','cronograma|calendario|trimestre|mes'],['Interlocutores del país y equipo interno con tareas','interlocutor|equipo|tarea|autoridad'],['Líneas de actuación para la puesta en marcha','linea|actuacion'],['Seguimiento y medición del impacto','seguimiento|impacto|indicador'],['Un aspecto desarrollado en detalle',''],['Situación difícil resuelta (autoridades reacias o conflicto)','reaci|conflict|comunicacion|mediac|negoci'],['Dos preguntas frecuentes con respuesta, en el idioma','']]}
 ];
+const L=(t,u)=>[t,'https://www.boe.es/eli/es/'+u];
+const THEORY={
+ 'Currículos LOMLOE':{n:'LOE modificada por la LOMLOE y sus reales decretos y órdenes de currículo',m:'Repasa etapas y su organización, perfil de salida, competencias clave, saberes básicos, evaluación y promoción. Muchas preguntas citan las órdenes del ámbito de gestión del Ministerio, que es el que se aplica en los centros del exterior.',l:[L('LOE consolidada','lo/2006/05/03/2'),L('RD 157/2022, Primaria','rd/2022/03/01/157'),L('RD 217/2022, ESO','rd/2022/03/29/217'),L('RD 243/2022, Bachillerato','rd/2022/04/05/243'),L('RD 984/2021, evaluación y promoción','rd/2021/11/16/984'),L('Orden EFP/608/2022, Infantil','o/2022/06/29/efp608'),L('Orden EFP/678/2022, Primaria','o/2022/07/15/efp678'),L('Orden EFP/755/2022, Bachillerato','o/2022/07/31/efp755')]},
+ 'RD 1027/1993':{n:'Real Decreto 1027/1993, de acción educativa en el exterior',m:'Es la norma marco y la más preguntada. Domina los tipos de centros (titularidad del Estado, titularidad mixta, convenio), qué enseñanzas puede impartir cada uno, las secciones españolas y bilingües, las ALCE y la estructura de Consejerías, Agregadurías y asesorías.',l:[L('RD 1027/1993','rd/1993/06/25/1027'),L('RD 1138/2002, que lo complementa','rd/2002/10/31/1138')]},
+ 'RD 1138/2002':{n:'Real Decreto 1138/2002, Administración del Ministerio en el exterior',m:'Consejerías, Agregadurías, asesorías técnicas y centros de recursos; nombramientos de dirección y equipos directivos; duración y prórroga de las adscripciones; curso de formación previo.',l:[L('RD 1138/2002','rd/2002/10/31/1138'),L('Orden ECD/531/2003, provisión de puestos','o/2003/03/10/ecd531'),L('Orden ECD/493/2004, permanencia y prórroga','o/2004/02/23/ecd493')]},
+ 'Procedimiento administrativo y digital':{n:'Leyes 39/2015 y 40/2015 y herramientas de administración electrónica',m:'Plazos y recursos (alzada, reposición), registro electrónico, notificaciones, firma y certificado digital, órganos colegiados. Fíjate en los plazos exactos: suelen ser la trampa.',l:[L('Ley 39/2015, procedimiento común','l/2015/10/01/39'),L('Ley 40/2015, régimen jurídico','l/2015/10/01/40')]},
+ 'Auxiliares de conversación':{n:'Convocatorias anuales del programa de auxiliares de conversación',m:'Las preguntas salen de las convocatorias: requisitos, méritos, duración, ayudas y quién las paga, tanto para españoles en el extranjero como para extranjeros en España. Lee la última convocatoria de cada tipo completa.',l:[['Portal de Acción Educativa Exterior','https://aee.educacionfpydeportes.gob.es/']]},
+ 'DELE y Cervantes':{n:'RD 1137/2002 (DELE), Ley 7/1991 y Reglamento del Instituto Cervantes',m:'DELE: niveles, quién los otorga, convocatorias, tribunales y precios. Instituto Cervantes: fines, órganos (Patronato, Consejo de Administración, Dirección) y adscripción ministerial.',l:[L('RD 1137/2002, DELE','rd/2002/10/31/1137'),L('Ley 7/1991, Instituto Cervantes','l/1991/03/21/7')]},
+ 'ALCE':{n:'Orden EDU/3122/2010 e instrucciones de las Agrupaciones de Lengua y Cultura Españolas',m:'Destinatarios, edades, niveles referidos al MCER, número mínimo de alumnos por grupo, modalidad presencial y en línea, certificados. Las instrucciones de marzo de 2023 son muy preguntadas.',l:[L('Orden EDU/3122/2010','o/2010/11/23/edu3122')]},
+ 'Profesores visitantes':{n:'Convocatorias anuales de profesorado visitante',m:'Requisitos, países, duración, situación administrativa (servicios especiales), fases de selección y obligaciones. Lee la convocatoria más reciente.',l:[['Portal de Acción Educativa Exterior','https://aee.educacionfpydeportes.gob.es/']]},
+ 'Organismos internacionales':{n:'UNESCO, OCDE, Consejo de Europa, UE y Convenio Andrés Bello',m:'Qué publica cada organismo (PISA, CERI, informes de la UNESCO), qué centros dependen de cuál (el Centro Europeo de Lenguas Modernas es del Consejo de Europa) y la actualidad reciente en la que participa España.',l:[]},
+ 'Homologación y convalidación':{n:'Homologación y convalidación de estudios extranjeros no universitarios',m:'Diferencia entre homologar y convalidar, volante de inscripción condicional, requisitos de los estudios extranjeros, dónde se presenta la solicitud y el papel de las Consejerías.',l:[L('Orden ECD/3305/2002','o/2002/12/16/ecd3305')]},
+ 'Secciones bilingües':{n:'Programa de secciones bilingües y sus convocatorias anuales',m:'Países, requisitos del profesorado, procedimiento de selección, número de países que se pueden pedir y título de Bachiller español para el alumnado.',l:[['Portal de Acción Educativa Exterior','https://aee.educacionfpydeportes.gob.es/']]},
+ 'Centros de titularidad del Estado':{n:'Instrucciones de 24 de mayo de 2005 sobre organización y funcionamiento de los centros de titularidad del Estado en el exterior',m:'Órganos de gobierno y de coordinación, funciones de la dirección, consejo escolar, admisión, baremos que dicta cada Consejería. Es un texto largo: céntrate en quién hace qué.',l:[L('RD 1027/1993','rd/1993/06/25/1027')]},
+ 'Secciones españolas':{n:'Instrucciones de 18 de octubre de 2010 sobre las secciones españolas en centros de otros Estados u organismos internacionales',m:'Coordinación de las secciones, currículo mixto, evaluación y titulación (Bachiller español), relación con el centro de acogida.',l:[L('RD 1027/1993','rd/1993/06/25/1027')]},
+ 'Escuelas Europeas':{n:'Convenio por el que se establece el Estatuto de las Escuelas Europeas (1994)',m:'Órganos (Consejo Superior, Secretaría General, dirección, consejos de administración), personalidad jurídica, Bachillerato Europeo y personal docente destinado por los Estados.',l:[]},
+ 'Formación del profesorado':{n:'Formación permanente del profesorado y cursos para profesorado extranjero de español',m:'Reconocimiento y certificación de la formación, convocatorias de ayudas para cursos en España, programas como Europrof.',l:[L('Orden EDU/2886/2011, formación permanente','o/2011/10/20/edu2886')]},
+ 'Ley 2/2014 y Misiones':{n:'Ley 2/2014 de la Acción y del Servicio Exterior y Ley 40/2006 de la ciudadanía española en el exterior',m:'Qué forma parte de la Misión Diplomática y qué no, Consejerías sectoriales, Consejos de Residentes Españoles y derechos de la ciudadanía en el exterior.',l:[L('Ley 2/2014','l/2014/03/25/2'),L('Ley 40/2006','l/2006/12/14/40')]},
+ 'Acuerdos y convenios':{n:'Ley 25/2014 de Tratados y otros Acuerdos Internacionales y Orden EDU/2503/2010',m:'Tratados, acuerdos internacionales administrativos y acuerdos no normativos: quién los firma y qué obligan. La orden regula los convenios con instituciones titulares de centros extranjeros.',l:[L('Ley 25/2014','l/2014/11/27/25'),L('Orden EDU/2503/2010','o/2010/09/16/edu2503')]},
+ 'Recursos y publicaciones AEE':{n:'Recursos, plataformas y publicaciones de la Acción Educativa Exterior',m:'eLeo, revistas de las Consejerías, portal de recursos, programa editorial y centros de recursos. Navega el portal de la AEE: las preguntas son de detalle.',l:[['Portal de Acción Educativa Exterior','https://aee.educacionfpydeportes.gob.es/']]},
+ 'Delegación de competencias y gasto':{n:'Órdenes de delegación de competencias y gestión del gasto del Ministerio',m:'Quién autoriza qué gasto y con qué límites, delegaciones en Consejerías y subvenciones. Fíjate en cantidades y órganos.',l:[L('Orden EFP/43/2021','o/2021/01/21/efp43')]},
+ 'Unión Europea y Erasmus+':{n:'Programas e informes de la Unión Europea',m:'Erasmus+ 2021-2027 y el SEPIE, eTwinning, el informe anual de la Comisión sobre educación y las presidencias del Consejo.',l:[]},
+ 'Estructura del Ministerio':{n:'Real Decreto 274/2024, estructura orgánica básica del Ministerio, y sus modificaciones',m:'Qué órgano tiene cada función de acción exterior: Subsecretaría, Unidad de Acción Educativa Exterior, subdirecciones.',l:[L('RD 274/2024','rd/2024/03/19/274')]},
+ 'ISA':{n:'Red de International Spanish Academies',m:'Qué centros pueden pedir entrar, requisitos, compromiso con el Ministerio, código de centro y papel de la Consejería o Agregaduría.',l:[['Portal de Acción Educativa Exterior','https://aee.educacionfpydeportes.gob.es/']]},
+ 'Concurso y presencia de la AEE':{n:'Convocatoria del concurso y mapa de la Acción Educativa Exterior',m:'Dónde hay Consejerías, Agregadurías y asesorías, y las reglas del propio concurso.',l:[['Convocatoria 2026 en el BOE','https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22806']]},
+ 'Otros':{n:'Actualidad y gestión de la Acción Educativa Exterior',m:'Preguntas de detalle sobre gestión y actualidad. Lee las noticias del portal de la AEE.',l:[['Portal de Acción Educativa Exterior','https://aee.educacionfpydeportes.gob.es/']]}
+};
+let SAMPLE=null,aiOff='';
+const tkey=(q,x)=>'pa-'+x+'-'+q.y+'-'+(q.r?'r':'')+q.n;
+function lget(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function lset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const qtext=q=>'Pregunta oficial del test de asesores técnicos en el exterior de '+q.y+':\n'+q.q+'\n'+q.o.map((o,i)=>'ABCD'[i]+') '+o).join('\n')+'\nTema: '+q.t+'. Norma de referencia probable: '+(THEORY[q.t]||THEORY.Otros).n+'.';
+const ROLE='Eres un preparador experto del concurso de asesores técnicos docentes en el exterior del Ministerio de Educación de España. Respondes en español, en texto plano, sin markdown. No inventes números de artículo, fechas ni cifras: si no estás seguro, cita solo la norma o di que conviene comprobarlo.\n\n';
+function aiErr(e){if(e&&e.code==='not_granted'){aiOff='Las explicaciones de Claude no están disponibles en esta vista.';return aiOff}if(e&&e.code==='rate_limited')return 'Demasiadas consultas seguidas. Espera un momento y vuelve a pulsar.';return 'No se pudo generar la explicación. Vuelve a pulsar en un momento.'}
 const CRIT=[['Rigor analítico','Precisión, coherencia y buena expresión; analiza la situación; sabe planificar y evaluar proyectos.'],['Conocimiento de la Acción Educativa Exterior','Objetivos de la AEE; organización y fines de sus centros y programas; instrumentos jurídicos para acuerdos.'],['Perfil profesional','Propuestas originales, innovadoras y viables; trabajo en equipo; negociación de políticas educativas.'],['Adecuación al puesto','Integración y papel representativo; fluidez y registros en el idioma; asesoramiento sobre programas, materiales y currículo; iniciativa con la Consejería y el profesorado del país.'],['Competencia digital','Plataformas y gestores web; difusión en redes y medios respetando la propiedad intelectual y el estilo institucional; fuentes de documentación.']];
 const KEY='pasaporte-asesora-v1';
 let S={xp:0,best:0,stamps:{bg:{t:0,s:0},ca:{t:0,s:0},pl:{t:0,s:0}},drafts:{},keys:{},offAns:{},offBest:{},pen:true,stop:'bg',tab:'test'};
@@ -386,15 +430,16 @@ function ofiView(){
  const tops=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=tops[0][1],tot=YEARS.reduce((n,y)=>n+OFF[y].length,0);
  $('#panel').innerHTML=`<h2>Exámenes oficiales</h2>
  <p class="mute">Los ${YEARS.length} últimos tests reales, del ${YEARS[YEARS.length-1]} al ${YEARS[0]}, con sus plantillas oficiales: 50 preguntas en 60 minutos y cada fallo resta un quinto. Las preguntas anuladas se sustituyen por las de reserva, como en el examen. Puedes cambiar respuestas hasta entregar.</p>
- <div class="yrs">${YEARS.map(y=>{const k=keyOf(y),b=S.offBest[y];return `<div class="yr"><b>Test ${y}</b><span class="mute">${k?'Con plantilla oficial':'Sin plantilla'}${b!=null?' · Mejor nota '+fmt(b)+'/5':''}</span><button class="btn" data-y="${y}">Examen real, 60 min</button></div>`}).join('')}</div>
+ <div class="yrs">${YEARS.map(y=>{const k=keyOf(y),b=S.offBest[y];return `<div class="yr"><b>Test ${y}</b><span class="mute">${k?'Con plantilla oficial':'Sin plantilla'}${b!=null?' · Mejor nota '+fmt(b)+'/5':''}</span><div class="modes"><button class="btn" data-y="${y}" data-m="exam">Modo real</button><button class="btn alt" data-y="${y}" data-m="study">Modo estudio</button></div></div>`}).join('')}</div>
+ <p class="mute">Modo real: 60 minutos, sin ayudas, nota al entregar. Modo estudio: sin reloj, corrección al momento, botón i con pistas y teoría, y pulsando cada opción te explica por qué es o no es la correcta.</p>
  <h2>Lo que más cae</h2>
- <p class="mute">Las ${tot} preguntas de los ${YEARS.length} tests, agrupadas por tema. Pulsa un tema para practicarlo sin reloj.</p>
+ <p class="mute">Las ${tot} preguntas de los ${YEARS.length} tests, agrupadas por tema. Pulsa un tema para estudiarlo en modo estudio.</p>
  ${tops.map(([t,n])=>`<button class="trow" data-t="${esc(t)}"><span>${esc(t)}</span><span class="bar"><span style="width:${n/mx*100}%;--c:var(--gold)"></span></span><em>${n}</em></button>`).join('')}
  <details style="margin-top:18px"><summary style="font-weight:700;min-height:44px;padding:8px 0;cursor:pointer">Cargar la plantilla de otro año</summary>
  <p class="mute">Pega las respuestas oficiales de un año (por ejemplo «1-B 2-C 3-A…» o «BCA…», con las 5 de reserva al final) y el juego corregirá tus exámenes de ese año.</p>
  <div class="row"><select id="ky" aria-label="Año">${YEARS.map(y=>`<option>${y}</option>`).join('')}</select><button class="btn alt" id="kload">Cargar plantilla</button><span class="mute" id="kmsg"></span></div>
  <textarea id="ktxt" style="min-height:90px;margin-top:8px" placeholder="1-B 2-C 3-A …"></textarea></details>`;
- document.querySelectorAll('.yr button').forEach(b=>b.onclick=()=>eStart('exam',b.dataset.y));
+ document.querySelectorAll('.yr button').forEach(b=>b.onclick=()=>eStart(b.dataset.m,b.dataset.y));
  document.querySelectorAll('.trow').forEach(b=>b.onclick=()=>eStart('topic',b.dataset.t));
  $('#kload').onclick=()=>{const y=$('#ky').value,k=parseKey($('#ktxt').value);
   const n=k.filter(x=>x>=0).length;if(n<50){$('#kmsg').textContent='Solo he leído '+n+' respuestas; hacen falta al menos 50.';return}
@@ -409,8 +454,8 @@ function parseKey(txt){
 }
 function eStart(mode,v){
  clearInterval(eT);
- const qs=mode==='exam'?examQs(v).map(q=>Object.assign({y:v},q)):YEARS.flatMap(y=>OFF[y].filter(q=>q.t===v&&!anul(y,q)).map(q=>Object.assign({y},q)));
- E={mode,v,qs,i:0,ans:{},T:3600,left:3600};
+ const qs=mode==='exam'||mode==='study'?examQs(v).map(q=>Object.assign({y:v},q)):YEARS.flatMap(y=>OFF[y].filter(q=>q.t===v&&!anul(y,q)).map(q=>Object.assign({y},q)));
+ E={mode,v,qs,i:0,ans:{},T:3600,left:3600,info:false,why:null};
  if(mode==='exam')eT=setInterval(eTick,1000);
  eDraw();
 }
@@ -422,19 +467,45 @@ function eTick(){
 function eDraw(){
  if(S.tab!=='ofi')return;
  const q=E.qs[E.i],a=E.ans[E.i],ex=E.mode==='exam',k=keyOf(q.y),shown=!ex&&a!=null,right=k?k[kidx(q)]:-1;
- $('#panel').innerHTML=`<div class="qhead"><span>${ex?'Test '+E.v:esc(E.v)} · Pregunta ${E.i+1} de ${E.qs.length}</span><span>${ex?Object.keys(E.ans).length+' respondidas':'Test '+q.y+(q.r?', reserva '+q.n:', pregunta '+q.n)}</span><span id="etl">${ex?mmss(E.left):''}</span></div>
+ const th=THEORY[q.t]||THEORY.Otros,done=Object.keys(E.ans).map(Number),okN=ex?0:done.filter(i=>{const kk=keyOf(E.qs[i].y);return kk&&E.ans[i]===kk[kidx(E.qs[i])]}).length;
+ $('#panel').innerHTML=`<div class="qhead"><span>${ex?'Modo real · Test '+E.v:'Modo estudio · '+(E.mode==='study'?'Test '+E.v:esc(E.v))} · ${E.i+1} de ${E.qs.length}</span><span>${ex?done.length+' respondidas':okN+' de '+done.length+' bien · Test '+q.y+(q.r?', reserva '+q.n:', n.º '+q.n)}</span><span id="etl">${ex?mmss(E.left):''}</span></div>
  ${ex?`<div class="timer"><span id="etb" style="width:${E.left/E.T*100}%"></span></div>`:''}
- <p class="q">${esc(q.q)}</p>
- <div class="opts">${q.o.map((o,i)=>{let c='';if(shown&&right>=0){if(i===right)c='right';else if(i===a)c='wrong'}else if(i===a)c='sel';return `<button class="opt ${c}" data-i="${i}" ${shown?'disabled':''}><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`}).join('')}</div>
- ${shown?`<div class="expl"><strong>${right<0?'Sin plantilla del '+q.y:(a===right?'¡Correcto!':'La correcta es la '+'ABCD'[right])}</strong>${right<0?'Carga la plantilla oficial en la portada de esta pestaña para ver la respuesta.':''}</div>`:''}
+ <div class="qline"><p class="q">${esc(q.q)}</p>${ex?'':`<button class="ibtn" id="einfo" aria-expanded="${E.info}" aria-label="Pistas y teoría">i</button>`}</div>
+ ${!ex&&E.info?`<div class="info"><h3>${esc(th.n)}</h3><p>${esc(th.m)}</p>${th.l.length?`<ul>${th.l.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul>`:''}<h3>Pista para esta pregunta</h3><p class="ai" id="tip">${aiOff?esc(aiOff):(SAMPLE?'Pensando…':'Las pistas de Claude se activan al abrir el juego desde Claude.')}</p></div>`:''}
+ <div class="opts">${q.o.map((o,i)=>{let c='';if(shown&&right>=0){if(i===right)c='right';else if(i===a)c='wrong'}else if(i===a)c='sel';if(shown&&E.why===i)c+=' why';return `<button class="opt ${c}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`}).join('')}</div>
+ ${shown?`<div class="expl"><strong>${right<0?'Sin plantilla del '+q.y:(a===right?'¡Correcto! Es la '+'ABCD'[right]:'No. La correcta es la '+'ABCD'[right])}</strong>${E.why==null?'Pulsa cualquier opción para ver por qué es o no es la correcta.':`<span class="ai" id="whytx">${aiOff?esc(aiOff):(SAMPLE?'Pensando…':'Las explicaciones de Claude se activan al abrir el juego desde Claude. Mientras, pulsa la i para ver la teoría.')}</span>`}</div>`:''}
  <div class="row" style="margin-top:14px"><button class="btn alt" id="eprev" ${E.i?'':'disabled'}>Anterior</button><button class="btn alt" id="enext">${E.i+1<E.qs.length?'Siguiente':'Última'}</button>${ex&&a!=null?'<button class="btn alt" id="eclr">Dejar en blanco</button>':''}<button class="btn" id="efin">${ex?'Entregar':'Terminar'}</button></div>
- ${ex?`<div class="sheet">${E.qs.map((_,i)=>`<button class="${E.ans[i]!=null?'a':''} ${i===E.i?'cur':''}" data-j="${i}" aria-label="Pregunta ${i+1}">${i+1}${E.ans[i]!=null?'ABCD'[E.ans[i]]:''}</button>`).join('')}</div>`:''}`;
- document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{E.ans[E.i]=+b.dataset.i;if(ex&&E.i+1<E.qs.length)E.i++;eDraw()});
- $('#eprev').onclick=()=>{E.i--;eDraw()};
- $('#enext').onclick=()=>{if(E.i+1<E.qs.length){E.i++;eDraw()}};
+ ${E.mode!=='topic'?`<div class="sheet">${E.qs.map((x,i)=>{let st='';if(!ex&&E.ans[i]!=null){const kk=keyOf(x.y);st=kk&&E.ans[i]===kk[kidx(x)]?'color:var(--ok)':'color:var(--bad)'}return `<button class="${E.ans[i]!=null?'a':''} ${i===E.i?'cur':''}" style="${st}" data-j="${i}" aria-label="Pregunta ${i+1}">${i+1}${E.ans[i]!=null?'ABCD'[E.ans[i]]:''}</button>`}).join('')}</div>`:''}`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+  if(shown){E.why=i;eDraw();return}
+  E.ans[E.i]=i;E.why=null;
+  if(ex){if(E.i+1<E.qs.length)E.i++}else{const kk=keyOf(q.y);if(kk&&i===kk[kidx(q)]){S.xp+=10;save();stats()}}
+  eDraw()});
+ const go=d=>{E.i+=d;E.why=null;eDraw()};
+ $('#eprev').onclick=()=>go(-1);
+ $('#enext').onclick=()=>{if(E.i+1<E.qs.length)go(1)};
  const c=$('#eclr');if(c)c.onclick=()=>{delete E.ans[E.i];eDraw()};
  $('#efin').onclick=eFinish;
- document.querySelectorAll('.sheet button').forEach(b=>b.onclick=()=>{E.i=+b.dataset.j;eDraw()});
+ const ib=$('#einfo');if(ib)ib.onclick=()=>{E.info=!E.info;eDraw()};
+ document.querySelectorAll('.sheet button').forEach(b=>b.onclick=()=>{E.i=+b.dataset.j;E.why=null;eDraw()});
+ if(!ex&&E.info&&SAMPLE&&!aiOff)aiTip(q);
+ if(shown&&E.why!=null&&SAMPLE&&!aiOff)aiWhy(q,E.why,right);
+}
+function aiTip(q){
+ const key=tkey(q,'tip'),c=lget(key),put=t=>{const e=$('#tip');if(e&&E&&E.qs[E.i]===q)e.textContent=t};
+ if(c)return put(c);
+ SAMPLE(ROLE+qtext(q)+'\n\nDa una pista para razonar esta pregunta SIN revelar ni insinuar cuál es la opción correcta. Tres líneas breves:\nQué te preguntan: (una frase)\nPista: (una o dos frases: qué distinguir entre las opciones o qué trampa suele haber)\nDónde estudiarlo: (la norma y el apartado concreto solo si estás seguro)\nMáximo 90 palabras.',{modelTier:'default'}).then(r=>{const t=(r&&r.text||'').trim();if(t){lset(key,t);put(t)}else put('No llegó la pista. Vuelve a abrir la i.')}).catch(e=>put(aiErr(e)));
+}
+function aiWhy(q,i,right){
+ const key=tkey(q,'why'),c=lget(key),put=t=>{const e=$('#whytx');if(e&&E&&E.qs[E.i]===q&&E.why===i)e.textContent=t};
+ if(c&&c[i])return put(c[i]);
+ if(aiWhy.busy===key)return;aiWhy.busy=key;
+ SAMPLE(ROLE+qtext(q)+'\n\nSegún la plantilla oficial del Ministerio, la respuesta correcta es la '+'ABCD'[right]+'. No la contradigas.\nExplica cada opción: por qué la correcta lo es y por qué cada una de las otras no lo es (qué dato falla, qué confunde o de qué otra norma o figura viene). Entre 30 y 70 palabras por opción. Responde solo con un objeto JSON con las claves "A", "B", "C" y "D" y el texto de cada explicación como valor.',{modelTier:'default'}).then(r=>{
+  aiWhy.busy=null;const m=(r&&r.text||'').match(/\{[\s\S]*\}/);let o=null;try{o=m&&JSON.parse(m[0])}catch(e){}
+  if(!o){put('No se pudo leer la explicación. Pulsa de nuevo la opción.');return}
+  const arr=['A','B','C','D'].map(x=>String(o[x]||''));lset(key,arr);
+  if(E&&E.qs[E.i]===q&&E.why!=null)put(arr[E.why]);
+ }).catch(e=>{aiWhy.busy=null;put(aiErr(e))});
 }
 function grade(y,ans,used){
  const k=keyOf(y),qs=examQs(y);let ok=0,bad=0;
@@ -443,7 +514,7 @@ function grade(y,ans,used){
 }
 function eFinish(){
  if(!E)return;clearInterval(eT);
- if(E.mode==='topic'){E=null;if(S.tab==='ofi')ofiView();return}
+ if(E.mode!=='exam'){E=null;if(S.tab==='ofi')ofiView();return}
  const r=grade(E.v,E.ans,E.T-Math.max(0,E.left));S.offAns[E.v]=E.ans;
  if(r.k){S.offBest[E.v]=Math.max(S.offBest[E.v]||0,Math.round(r.sc*100)/100);if(r.sc>=2.5)S.xp+=80}
  save();stats();E=null;
@@ -524,6 +595,7 @@ function start(d){
  $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
  stats();renderStops();render();
+ try{const u=window.claude&&window.claude.use&&window.claude.use('sample');if(u&&u.then)u.then(x=>{SAMPLE=x||null;if(E&&S.tab==='ofi')eDraw()}).catch(()=>{})}catch(e){}
  fetch('official.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{OFF=d.q;BUILTIN_KEYS=d.k||{};YEARS=Object.keys(OFF).sort().reverse();if(S.tab==='ofi'&&!E)render()}).catch(()=>{offErr='No se pudieron cargar los exámenes oficiales. Recarga la página.';if(S.tab==='ofi')render()});
 }
 window.claude?.hot?.snapshot?.(()=>S);
