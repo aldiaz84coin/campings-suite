@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pasaporte de asesora</title>
-<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior, con simulacro cronometrado del test y los exámenes oficiales de 2022 a 2026 con sus plantillas, en modo real o en modo estudio con pistas, teoría y explicación de cada opción. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado.">
+<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior, con simulacro cronometrado del test y los exámenes oficiales de 2022 a 2026 con sus plantillas, en modo real o en modo estudio con pistas, teoría y explicación de cada opción, y misiones de Anita la astronauta con su equipo de la UAEE: archivo de Tamara para repasar lo fallado, cafés de Javier y reacciones de los personajes. Incluye el diario de la furgo: un viaje de Ávila a Val Thorens, Turín, el Piamonte y la costa que se desbloquea estudiando. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -121,6 +121,34 @@ a{color:inherit}
 .ai{white-space:pre-line}
 .opt.why{outline:3px solid var(--gold);outline-offset:2px}
 .modes{display:flex;gap:8px;flex-wrap:wrap}
+.say{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;text-align:left}
+.say .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none;background:color-mix(in srgb,var(--a) 22%,var(--page));border:2px solid var(--a)}
+.say p{margin:0;padding:8px 12px;border-radius:4px 14px 14px 14px;background:var(--page);border:1px solid var(--line);font-size:15px;max-width:60ch}
+.say p b{display:block;font-size:13px;color:var(--mute)}
+.say.call p{border-style:dashed}
+.mis{display:grid;gap:12px;margin:14px 0}
+.ep{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft);display:grid;gap:6px}
+.ep.done{border-color:var(--ok)}
+.ep h3{margin:0;font-size:18px;font-stretch:85%;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ep h3 small{font-size:13px;font-weight:400;color:var(--mute);font-stretch:100%}
+.ep .goal{font-size:14px;font-weight:700}
+.epm{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:13px}
+.epm em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.road{position:relative;height:36px;margin:18px 14px 6px;border-bottom:4px dashed var(--line)}
+.road i{position:absolute;bottom:-8px;width:12px;height:12px;border-radius:50%;background:var(--line);transform:translateX(-50%)}
+.road i.on{background:var(--gold)}
+.road .van{position:absolute;bottom:2px;font-size:26px;transform:translateX(-50%) scaleX(-1);line-height:1}
+.odo{font-size:15px;margin:10px 0 0}
+.ep.lock{opacity:.75}
+.chap>p{margin:4px 0 0;font-size:16px;line-height:1.55;max-width:70ch}
+.ph{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:6px 0}
+.ph figure{margin:0}
+.ph img{width:100%;height:280px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in;background:var(--line)}
+.ph.ph1{grid-template-columns:minmax(0,1fr)}
+.ph.ph1 img{width:auto;max-width:100%;height:auto;max-height:460px}
+.lb{position:fixed;inset:0;background:rgb(0 0 0/.88);display:grid;place-items:center;z-index:10;cursor:zoom-out;padding:12px}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--cover);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:700;z-index:9;width:max-content;max-width:min(92vw,520px);text-align:center;box-shadow:0 8px 24px rgb(0 0 0/.3)}
 .foot{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:#e7c3cc;font-size:13px}
 </style>
 </head>
@@ -128,12 +156,13 @@ a{color:inherit}
 <header class="cover">
   <div>
     <h1>Pasaporte de Anita</h1>
-    <p>Asesoría técnica en el exterior, convocatoria 2027. Tu ruta por orden de preferencia: Bulgaria, Canadá y Polonia. Sella cada escala superando las dos partes de la prueba.</p>
+    <p><b style="color:var(--gold)">🚀 Una misión de Anita la astronauta, con su diario de la furgo.</b> Asesoría técnica en el exterior, convocatoria 2027. Tu ruta por orden de preferencia: Bulgaria, Canadá y Polonia. Sella cada escala superando las dos partes de la prueba.</p>
   </div>
   <div class="stats" aria-live="polite">
     <div class="stat"><b id="sXp">0</b><span>puntos de viaje</span></div>
     <div class="stat"><b id="sStreak">0</b><span>mejor racha</span></div>
     <div class="stat"><b id="sStamps">0/3</b><span>sellos</span></div>
+    <div class="stat"><b id="sMis">0/8</b><span>misiones</span></div>
   </div>
 </header>
 <main class="spread">
@@ -144,13 +173,16 @@ a{color:inherit}
   </section>
   <section class="page game" aria-label="Juego">
     <div class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-t="test" aria-selected="true">Parte 1: test</button>
+      <button role="tab" data-t="mis" aria-selected="true">Misiones</button>
+      <button role="tab" data-t="furgo" aria-selected="false">Diario de la furgo</button>
+      <button role="tab" data-t="test" aria-selected="false">Parte 1: test</button>
       <button role="tab" data-t="sup" aria-selected="false">Parte 2: supuesto</button>
       <button role="tab" data-t="ofi" aria-selected="false">Exámenes oficiales</button>
       <button role="tab" data-t="trib" aria-selected="false">Ante la comisión</button>
       <button role="tab" data-t="bases" aria-selected="false">Las bases</button>
     </div>
     <div id="panel"></div>
+    <div class="toast" id="toast" role="status" hidden></div>
   </section>
 </main>
 <p class="foot">Hecho para practicar. Las reglas de la prueba y las plazas son las de la Resolución de 28 de octubre de 2026 (BOE de 31 de octubre); las preguntas son de práctica, basadas en normativa pública y en el anexo IV.</p>
@@ -288,9 +320,130 @@ const ROLE='Eres un preparador experto del concurso de asesores técnicos docent
 function aiErr(e){if(e&&e.code==='not_granted'){aiOff='Las explicaciones de Claude no están disponibles en esta vista.';return aiOff}if(e&&e.code==='rate_limited')return 'Demasiadas consultas seguidas. Espera un momento y vuelve a pulsar.';return 'No se pudo generar la explicación. Vuelve a pulsar en un momento.'}
 const CRIT=[['Rigor analítico','Precisión, coherencia y buena expresión; analiza la situación; sabe planificar y evaluar proyectos.'],['Conocimiento de la Acción Educativa Exterior','Objetivos de la AEE; organización y fines de sus centros y programas; instrumentos jurídicos para acuerdos.'],['Perfil profesional','Propuestas originales, innovadoras y viables; trabajo en equipo; negociación de políticas educativas.'],['Adecuación al puesto','Integración y papel representativo; fluidez y registros en el idioma; asesoramiento sobre programas, materiales y currículo; iniciativa con la Consejería y el profesorado del país.'],['Competencia digital','Plataformas y gestores web; difusión en redes y medios respetando la propiedad intelectual y el estilo institucional; fuentes de documentación.']];
 const KEY='pasaporte-asesora-v1';
-let S={xp:0,best:0,stamps:{bg:{t:0,s:0},ca:{t:0,s:0},pl:{t:0,s:0}},drafts:{},keys:{},offAns:{},offBest:{},pen:true,stop:'bg',tab:'test'};
+let S={xp:0,best:0,stamps:{bg:{t:0,s:0},ca:{t:0,s:0},pl:{t:0,s:0}},drafts:{},keys:{},offAns:{},offBest:{},pen:true,stop:'bg',tab:'mis',g:{stud:0,resc:0,trib:0,sim:0},arch:[],mdone:[]};
 let E=null,eT=null,eRes=null,R=null,timer=null,supT=null,tribT=null,popId=null;
 const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* ---------- Anita la astronauta: solo la capa de juego, el contenido de la prueba no cambia ---------- */
+const CAST={anita:['Anita la astronauta','🚀','#d9aa3f'],javier:['Javier','☕','#2f8f83'],elena:['Elena','📎','#7a4fb5'],laura:['Laura','📊','#c2410c'],sara:['Sara','🌐','#2563eb'],zapico:['Zapico','🚌','#15803d'],tamara:['Tamara','🍰','#be185d'],mariano:['Mariano','🛂','#64748b'],violeta:['Violeta','📞','#b91c1c'],abelardo:['Abelardo','✈️','#0e7490'],murcia:['El señor de Murcia (llamada)','📱','#a16207'],copi:['El copiloto','🚐','#475569']};
+function say(w,t){const c=CAST[w];return `<div class="say${w==='murcia'||w==='violeta'?' call':''}"><span class="av" style="--a:${c[2]}" aria-hidden="true">${c[1]}</span><p><b>${c[0]}</b>${esc(t)}</p></div>`}
+const RX={
+ ok:[['javier','¡Eso es! Un café a tu salud.'],['laura','Lo apunto en el gráfico de tarta. Ya es una tarta entera.'],['sara','¡Correcta! Te la traduzco al klingon, por si acaso.'],['zapico','Bien hecho. Yo hoy he conseguido encender el ordenador: cada uno tiene sus logros.'],['mariano','Acreditación correcta. Pasa, pasa… y no aterrices en las plantas.'],['elena','Correcta, y sin confundir ni una institución. Estoy muy orgullosa.']],
+ bad:[['elena','Vuelve a leer el enunciado despacito. ¿Te lo apunto en la mano?'],['violeta','¡¡ANA!! ¿Eso es lo que pone en la norma?'],['zapico','Tranquila: ocho horas de autobús desde Asturias y aquí sigo, con humor.'],['abelardo','Yo también me he perdido. ¿Esto era la puerta B?']],
+ arch:[['tamara','Esta me la llevo al archivo… ¡crrrsh! Bájala a rescatar antes de que la pille la TRITURA-3000.'],['tamara','¿Un pastelito de consolación? La pregunta, al sótano -2. Ve a rescatarla luego.']],
+ resc:[['tamara','¡Rescatada! Ay, ¿era importante? Te guardo un pastel.'],['javier','¡Rescatada del archivo! Una menos para la trituradora.']],
+ blank:[['javier','En blanco no resta. A veces no contestar es lo más listo.']],
+ streak:[['anita','¡Jetpack activado! Racha de ']],
+ pass:[['javier','¡Ovación! Así se hace en la UAEE.'],['laura','Resultado archivado con índice, anexos y gráfico de tarta.'],['abelardo','¡Firmado! Gran trabajo, Ana. ¿Alguien sabe en qué terminal estoy?']],
+ fail:[['zapico','Hoy no ha salido. Mañana, otro autobús.'],['javier','Tranquila, tengo más cafés. Repasa lo de abajo y vuelve.'],['elena','Lo repasamos juntas. Con glosario de siglas incluido.']],
+ violeta:[['violeta','¿¡Aprobado!? ¿Sin grapar? ¿Sin 40 copias?'],['violeta','¡Quiero el informe del examen ANTES del examen!']],
+ murcia:['Acho, Ana, ¿ya ha salido lo de Bulgaria? ¿Y lo de Canadá? ¿Y lo de Polonia?','Soy yo, el de Murcia. ¿Hay plaza de asesor para enseñar a hacer zarangollo?','Ana, que me he enterado de que te examinas. Apúntame a mí también: sé decir «Servus»… y «paella».','¿Y lo mío? Lo suyo, Ana, lo suyo. ¿Ya está?']
+};
+const react=k=>{const r=pick(RX[k]);return say(r[0],r[1])};
+const murcia=()=>Math.random()<.45?say('murcia',pick(RX.murcia)):'';
+const anyStamp=k=>STOPS.some(s=>S.stamps[s.id][k]>=(k==='t'?2.5:7.5));
+const MIS=[
+ {t:'Llegada al Ministerio',sub:'Alcalá, 34 · Madrid',tab:'test',btn:'Ir al test',goal:'Aprueba una ronda del test (2,5 o más) en cualquier escala.',v:()=>anyStamp('t')?1:0,n:1,
+  d:[['mariano','¡Alto! ¡Acreditación, por favor!'],['anita','Soy Ana, aunque todos me llaman Anita la astronauta. Hoy vengo a por la parte 1: el test.'],['mariano','Ah, la de siempre. Pasa, pasa… y no aterrices en las plantas.']],
+  o:['mariano','Ha llamado un señor de Murcia preguntando por ti. Catorce veces. Dice que «lo suyo».']},
+ {t:'La oficina de la UAEE',sub:'Unidad de Acción Educativa Exterior',tab:'ofi',btn:'Ir a exámenes oficiales',goal:'Responde 25 preguntas oficiales en modo estudio.',v:()=>S.g.stud,n:25,
+  d:[['javier','¡Buenos días, Ana! Hay preguntas oficiales repartidas por toda la oficina.'],['javier','En modo estudio, pulsa la i y te oriento. Y si tocas una opción, te cuento por qué sí o por qué no.']],
+  o:['laura','Veinticinco preguntas estudiadas. He hecho el gráfico de tarta: es una tarta entera.']},
+ {t:'¡Alarma en el Ministerio!',sub:'Episodio especial: la tostadora',tab:'test',btn:'Ir al simulacro',goal:'Aprueba un simulacro del test contrarreloj.',v:()=>S.g.sim,n:1,
+  d:[['mariano','¡Atención! ¡Alguien está tostando pan de molde en la tercera planta!'],['anita','¡Un simulacro completo contra el reloj antes de que salte la alarma!']],
+  o:['mariano','Queda prohibido. Tostar. Nada. Nunca más.']},
+ {t:'El archivo de Tamara',sub:'Sótano -2: ¡rescata las preguntas!',tab:'ofi',btn:'Bajar al archivo',goal:'Rescata 10 preguntas del archivo acertándolas.',v:()=>S.g.resc,n:10,
+  d:[['tamara','¡Hola, Ana! ¿Un pastelito? Todo lo que falles en los exámenes oficiales baja a mi archivo…'],['tamara','…y la TRITURA-3000 tiene hambre. ¡Crrrsh!'],['anita','¡Esas no son papeles viejos, son preguntas de examen! Las rescato.']],
+  o:['tamara','Ay, ¿eran importantes? Pues te guardo un pastel de consolación.']},
+ {t:'¡Estrasburgo!',sub:'¡A dar la charla!',tab:'sup',btn:'Ir al supuesto',goal:'Supera un supuesto práctico (7,5 o más).',v:()=>anyStamp('s')?1:0,n:1,
+  d:[['elena','Te toca la charla: el supuesto práctico. Dos horas y los cinco criterios de la comisión.'],['javier','Mete solo las ideas buenas. Las tonterías de Violeta, ni tocarlas.']],
+  o:['javier','¡Ovación! Han pedido turno de preguntas… ¡de siete países!']},
+ {t:'Taller en el ECML',sub:'Quedada internacional: turno de preguntas',tab:'trib',btn:'Ir ante la comisión',goal:'Contesta en voz alta 5 preguntas de la comisión, dos minutos cada una.',v:()=>S.g.trib,n:5,
+  d:[['laura','Quedada internacional: preguntas de la comisión, y algunas en inglés.'],['anita','Hello, Servus, ¡hola! Lista para el turno de preguntas.']],
+  o:['laura','¡Ya tengo tres anexos nuevos para el informe!']},
+ {t:'El despacho de Violeta',sub:'Misión final: el examen oficial',tab:'ofi',btn:'Ir al modo real',goal:'Aprueba un test oficial en modo real (2,5 o más).',v:()=>Object.values(S.offBest).some(x=>x>=2.5)?1:0,n:1,
+  d:[['violeta','¡NADIE aprueba nada sin pasar por MI despacho! Sesenta minutos, sin cafés y sin pistas.'],['javier','Aquí no hay comodines, Ana. Solo tú y la hoja de respuestas. ¡Corre!']],
+  o:['violeta','¿¡Aprobado!? ¿Sin grapar? ¿Sin 40 copias?']},
+ {t:'¡Despegue!',sub:'Sofía, Ottawa y Varsovia',tab:'test',btn:'Ver la ruta',goal:'Sella las tres escalas: test y supuesto aprobados en cada una.',v:()=>STOPS.filter(s=>S.stamps[s.id].t>=2.5&&S.stamps[s.id].s>=7.5).length,n:3,
+  d:[['abelardo','Con las tres escalas selladas, el pasaporte está listo. ¿Sofía era la puerta B?'],['anita','¡Bulgaria, Canadá y Polonia! Esta astronauta despega.']],
+  o:['anita','¡LO CONSEGUIMOS! Rumbo al exterior.']}
+];
+const misDone=m=>m.v()>=m.n;
+let toastT=null;
+function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},4200)}
+function checkMis(){
+ if(!S.mdone)S.mdone=[];
+ const msg=[];
+ MIS.forEach((m,i)=>{if(misDone(m)&&!S.mdone.includes(i)){S.mdone.push(i);S.xp+=100;msg.push('🚀 Misión cumplida: '+m.t+' (+100 puntos).')}});
+ const fo=furgoOpen();if(S.fseen==null)S.fseen=fo;else if(fo>S.fseen){S.fseen=fo;msg.push('🚐 Nuevo capítulo del diario de la furgo: '+FURGO[fo-1].t+'.')}
+ if(msg.length)toast(msg.join(' '));
+ const e=$('#sMis');if(e)e.textContent=S.mdone.length+'/'+MIS.length;
+}
+function misView(){
+ checkMis();save();
+ const next=MIS.findIndex(m=>!misDone(m));
+ $('#panel').innerHTML=`<h2>Misiones de Anita la astronauta</h2>
+ <p class="mute">El equipo de la UAEE te acompaña, pero las preguntas, las plantillas y los criterios son los oficiales: aquí solo cambia la forma de jugar. Cada misión cumplida suma 100 puntos de viaje.</p>
+ ${say('anita','¡Hola! Esta vez la misión es mía: la plaza de asesora técnica en el exterior. Bulgaria, Canadá y Polonia, en ese orden. ¡Vamos a por todas!')}
+ <div class="mis">${MIS.map((m,i)=>{const v=Math.min(m.v(),m.n),dn=v>=m.n,cur=i===next;
+  return `<div class="ep${dn?' done':''}"><h3>${dn?'✅':cur?'🚀':'🔒'} ${i+1}. ${m.t} <small>${m.sub}</small></h3>
+  <span class="goal">${m.goal}</span>
+  <span class="epm"><span class="bar"><span style="width:${v/m.n*100}%;--c:${dn?'var(--ok)':'var(--gold)'}"></span></span><em>${v}/${m.n}</em></span>
+  ${dn?say(m.o[0],m.o[1]):cur?m.d.map(x=>say(x[0],x[1])).join(''):''}
+  ${dn?'':`<div class="row"><button class="btn${cur?'':' alt'}" data-m="${i}">${m.btn}</button>${i===3?`<span class="mute">${S.arch.length} preguntas en el archivo</span>`:''}</div>`}</div>`}).join('')}</div>`;
+ document.querySelectorAll('.ep button[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(i===3&&OFF&&S.arch.length){setTab('ofi');eStart('arch')}else setTab(MIS[i].tab)});
+}
+const FURGO=[
+ {t:'Ávila, kilómetro cero',sub:'Salida',km:0,img:[],go:['test','Ronda de test para arrancar'],
+  txt:'La furgo está cargada: sacos de dormir, cadenas para la nieve, el BOE de la convocatoria subrayado en tres colores y un termo con los cafés de Javier. Las murallas se quedan atrás. Objetivo del viaje: volver con el test dominado.',
+  d:[['anita','¡Rumbo a los Alpes! Cada punto de viaje que gane estudiando es un kilómetro de furgo.'],['copi','Yo conduzco. Tú me vas leyendo el test en voz alta.']]},
+ {t:'Val Thorens: la cumbre',sub:'Alpes franceses',km:100,img:[['cumbre','Anita y su copiloto, con casco y gafas de esquí, en un mirador nevado con los Alpes al fondo'],['grupo','La cuadrilla en lo alto de la estación, con esquís y tablas de snow']],go:['test','Una ronda antes de la siguiente bajada'],
+  txt:'Arriba del todo, con el cielo más azul del viaje y la cuadrilla al completo. Tablas, esquís y sonrisas de oreja a oreja.',
+  d:[['anita','Desde aquí arriba se ve hasta Bulgaria. Bueno, casi.'],['zapico','Ocho horas de autobús desde Asturias y vosotros os vais a esquiar. Cada uno tiene sus logros.']]},
+ {t:'Aterrizaje forzoso',sub:'Val Thorens, pista abajo',km:250,img:[['rescate-v','El pistero socorrista prepara la camilla-trineo en la nieve'],['rescate','Anita, sentada en la camilla-trineo, saluda con los dedos en V']],go:['ofi','Modo estudio: sin prisa y sin reloj'],
+  txt:'Un giro, un mal apoyo y la rodilla dijo basta. Llegaron los pisteros con la camilla-trineo, y Anita se despidió de la pista como solo sabe una astronauta: con los dedos en V.',
+  d:[['mariano','¡Alto! Aterrizaje no autorizado en pista. ¿Acreditación, por favor?'],['anita','Toda misión espacial tiene un reingreso movidito. Sigo en órbita.'],['violeta','¿¡Cómo que en camilla!? ¿Y quién me hace las 40 copias?']]},
+ {t:'Parte médico: rodilla en órbita',sub:'Centro médico de la estación',km:400,img:[['camilla','Anita en la camilla del centro médico, con la pierna inmovilizada y haciendo el gesto de la victoria']],go:['sup','Un supuesto práctico en reposo'],
+  txt:'Férula azul, la bota de esquí todavía puesta y la misma sonrisa. Diagnóstico de la tripulación: la rodilla necesita reposo; la cabeza, no. Toca repasar desde la camilla.',
+  d:[['elena','Te lo apunto en la mano: reposo, hielo y un supuesto práctico.'],['laura','Ya tengo el anexo del parte médico. Con gráfico de tarta.']]},
+ {t:'Avigliana, a las puertas de Turín',sub:'Lago de Avigliana · Piamonte',km:600,img:[['furgo','La furgo blanca aparcada junto al lago de Avigliana al atardecer, con montañas nevadas al fondo'],['lago','El lago al atardecer visto desde las puertas traseras abiertas de la furgo'],['pizza','Pizza en su caja dentro de la furgo, con el lago al fondo']],go:['test','Simulacro con vistas al lago'],
+  txt:'La furgo aparca junto al lago, con el sol cayendo detrás de las montañas. Puertas traseras abiertas, pizza italiana de verdad y vistas de un millón. La mejor sala de estudio del viaje.',
+  d:[['copi','Hoy cenamos con vistas. Luego, simulacro.'],['sara','Pizza: te la traduzco al klingon, por si acaso. No, mejor nos la comemos.']]},
+ {t:'A paso de muleta',sub:'Soportales y adoquines del casco antiguo',km:850,img:[['soportales','Anita camina con bastón y rodillera por una calle empedrada con soportales de ladrillo']],go:['ofi','Rescata preguntas del archivo de Tamara'],
+  txt:'Rodillera, bastón y adoquines. Anita avanza despacio, pero no para. Así también se prepara una oposición: paso a paso.',
+  d:[['anita','Despacio, pero sin dar un paso atrás. Como en el test: lo que no sé, en blanco.'],['javier','Te guardo el café para cuando llegues. Sin prisa.']]},
+ {t:'Colinas del Piamonte',sub:'Viñedos, niebla y los Alpes al fondo',km:1100,img:[['colinas','Colinas con un mar de niebla y los Alpes nevados en el horizonte'],['picnic','Anita, de espaldas, frente al paisaje en una mesa de piedra con pasta, aceitunas, pan y vino'],['selfie-colinas','Selfi de Anita y su copiloto con las colinas y los Alpes detrás']],go:['trib','Ensaya ante la comisión con estas vistas'],
+  txt:'Picnic sobre una mesa de piedra: pasta, aceitunas, pan y vino. Abajo, un mar de niebla; al fondo, los Alpes nevados.',
+  d:[['copi','Esto no lo supera ni un 10 en el supuesto.'],['anita','Un 10 en el supuesto sí lo supera. Pero por poco.']]},
+ {t:'Navidad en el Piamonte',sub:'Una plaza llena de luces',km:1400,img:[['plaza','Anita mira hacia arriba en una plaza con fachadas iluminadas y un gran árbol de Navidad'],['plaza-selfie','Selfi de los dos delante de las fachadas convertidas en vidrieras de luz']],go:['ofi','Un test oficial en modo real'],
+  txt:'Fachadas convertidas en vidrieras de luz, un árbol enorme y frío del bueno. Anita mira hacia arriba, como siempre: las astronautas miran a las estrellas.',
+  d:[['abelardo','¿Esto es la puerta B? Ah, no, que es una plaza iluminada.'],['murcia','Acho, Ana, ¿allí hay belenes? Tráeme uno. Y lo mío.']]},
+ {t:'La costa de vuelta: la Provenza',sub:'Arles, de día y de noche',km:1750,img:[['arles','Anita, con bastón, frente al anfiteatro romano de Arles bajo un cielo azul'],['noche','Anita camina con bastón por una calle con luces de Navidad por la noche']],go:['sup','Supuesto práctico de gladiadora'],
+  txt:'De regreso por la costa, parada en Arles: un anfiteatro romano dorado por el sol de invierno y calles con lucecitas por la noche. Gladiadores ya no quedan; opositoras, una.',
+  d:[['anita','Si aquí aguantaban los gladiadores, yo aguanto el supuesto práctico.'],['elena','Te apunto en la mano: el anfiteatro, y al lado, el apartado del BOE.']]},
+ {t:'Luces de regreso',sub:'Fin de ruta… por ahora',km:2100,img:[['luces','Selfi de los dos bajo un túnel de luces de Navidad']],go:['mis','Ver las misiones'],
+  txt:'Bajo un túnel de luces, los dos, con la sonrisa del viaje entero. La furgo vuelve a Ávila, pero el mapa ya marca la siguiente ruta: Sofía, Ottawa o Varsovia.',
+  d:[['anita','Misión furgo cumplida. Próxima parada: asesora técnica en el exterior.'],['copi','Yo conduzco hasta Bulgaria. Tú apruebas.']]}
+];
+const furgoOpen=()=>FURGO.filter(c=>S.xp>=c.km).length;
+function furgoView(){
+ checkMis();save();
+ const km=S.xp,open=furgoOpen(),last=FURGO[FURGO.length-1].km,nx=FURGO[open];
+ $('#panel').innerHTML=`<h2>Diario de la furgo</h2>
+ <p class="mute">Ávila → Val Thorens → Turín → Piamonte → la costa → vuelta a casa. Cada punto de viaje que ganas estudiando es un kilómetro de furgo, y con los kilómetros se abren capítulos del diario. Las preguntas, las plantillas y los criterios siguen siendo los oficiales.</p>
+ <div class="road" aria-hidden="true">${FURGO.map(c=>`<i style="left:${c.km/last*100}%" class="${km>=c.km?'on':''}"></i>`).join('')}<span class="van" style="left:${Math.min(100,km/last*100)}%">🚐</span></div>
+ <p class="odo"><b>${km.toLocaleString('es-ES')} km</b> recorridos${nx?` · siguiente capítulo a los ${nx.km.toLocaleString('es-ES')} km: «${nx.t}»`:' · ¡ruta completa!'}</p>
+ <div class="mis">${FURGO.map((c,i)=>i<open?`<article class="ep chap"><h3>📍 ${i+1}. ${c.t} <small>${c.sub}</small></h3>
+  ${c.img.length?`<div class="ph ph${c.img.length}">${c.img.map(([f,a])=>`<figure><img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy"></figure>`).join('')}</div>`:''}
+  <p>${c.txt}</p>${c.d.map(x=>say(x[0],x[1])).join('')}
+  <div class="row"><button class="btn alt" data-go="${c.go[0]}">${c.go[1]}</button></div></article>`
+  :`<div class="ep lock"><h3>🔒 ${i+1}. ${c.t} <small>${c.sub}</small></h3><span class="mute">Se abre a los ${c.km.toLocaleString('es-ES')} km. Te faltan ${(c.km-km).toLocaleString('es-ES')}.</span></div>`).join('')}</div>`;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{setTab(b.dataset.go);window.scrollTo(0,0)});
+ document.querySelectorAll('.ph img').forEach(im=>im.onclick=()=>{const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${im.src}" alt="${esc(im.alt)}">`;d.onclick=()=>d.remove();document.body.appendChild(d)});
+}
+const akey=q=>q.y+'|'+(q.r?'r':'')+q.n;
+function archAdd(q){if(!S.arch.includes(akey(q))){S.arch.push(akey(q));return true}return false}
+function archQs(){return S.arch.map(k=>{const [y,n]=k.split('|');const r=n[0]==='r',num=+(r?n.slice(1):n);const q=OFF&&OFF[y]&&OFF[y].find(x=>!!x.r===r&&x.n===num);return q&&!anul(y,q)?Object.assign({y},q):null}).filter(Boolean)}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -302,6 +455,7 @@ function stop(){return STOPS.find(s=>s.id===S.stop)}
 function stats(){
  $('#sXp').textContent=S.xp;$('#sStreak').textContent=S.best;
  $('#sStamps').textContent=STOPS.filter(s=>S.stamps[s.id].t>=2.5&&S.stamps[s.id].s>=7.5).length+'/3';
+ checkMis();
 }
 function renderStops(){
  $('#stops').innerHTML=STOPS.map(s=>{const st=S.stamps[s.id],t=st.t>=2.5,u=st.s>=7.5,cls=t&&u?'done':(t||u?'half':'');
@@ -313,13 +467,13 @@ function renderStops(){
  popId=null;
 }
 function setTab(t){S.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));clearInterval(timer);clearInterval(tribT);render();save()}
-function render(){({test:testIntro,sup:supIntro,ofi:ofiView,trib:tribView,bases:basesView})[S.tab]()}
+function render(){({mis:misView,furgo:furgoView,test:testIntro,sup:supIntro,ofi:ofiView,trib:tribView,bases:basesView})[S.tab]()}
 /* ---------- Test ---------- */
 function testIntro(){
  if(R&&(R.mix||R.stop===S.stop)&&R.i<R.qs.length){if(R.mix){clearInterval(timer);timer=setInterval(tick,1000)}return qView()}
  const s=stop(),n=Q.filter(q=>q[0]===s.id).length;
  $('#panel').innerHTML=`<h2>Escala ${s.city}: ${s.theme}</h2>
- <p class="mute">10 preguntas de un banco de ${n}, 45 segundos cada una. Como en la prueba real (hasta 60 preguntas en 60 minutos), se puntúa de 0 a 5, se aprueba con 2,5 y cada fallo resta un quinto de acierto: si dudas, deja en blanco. Tienes un comodín 50/50 por ronda.</p>
+ <p class="mute">10 preguntas de un banco de ${n}, 45 segundos cada una. Como en la prueba real (hasta 60 preguntas en 60 minutos), se puntúa de 0 a 5, se aprueba con 2,5 y cada fallo resta un quinto de acierto: si dudas, deja en blanco. Tienes un café de Javier por ronda: comodín 50/50.</p>
  <label class="tg"><input type="checkbox" id="pen" ${S.pen?'checked':''}> Restar 1/5 por fallo, como en la prueba oficial</label>
  <div class="row" style="margin-top:12px"><button class="btn" id="go">Despegar</button><button class="btn alt" id="mix">Simulacro: ${Math.min(60,Q.length)} preguntas, ${Math.min(60,Q.length)} min</button><span class="mute">Mejor nota aquí: ${fmt(S.stamps[s.id].t)}/5</span></div>`;
  $('#pen').onchange=e=>{S.pen=e.target.checked;save()};
@@ -350,9 +504,9 @@ function drawQ(){
  <p class="q">${q.q}</p>
  <div class="opts">${q.o.map((o,i)=>{let c='';if(done){if(o.ok)c='right';else if(i===R.ans)c='wrong'}else if(R.gone.includes(i))c='gone';
   return `<button class="opt ${c}" data-i="${i}" ${done||R.gone.includes(i)?'disabled':''}><b>${'ABCD'[i]}</b><span>${o.t}</span></button>`}).join('')}</div>
- ${done?`<div class="expl"><strong>${R.ans>=0&&q.o[R.ans].ok?'¡Correcto!':R.ans<0?'Se acabó el tiempo':'No era esa'}</strong>${q.e}</div>
+ ${done?`<div class="expl"><strong>${R.ans>=0&&q.o[R.ans].ok?'¡Correcto!':R.ans<0?'Se acabó el tiempo':'No era esa'}</strong>${q.e}</div>${R.rx||''}
  <div class="row" style="margin-top:14px"><button class="btn" id="nx">${R.i+1<R.qs.length?'Siguiente':'Ver resultado'}</button></div>`
- :`<div class="row" style="margin-top:14px">${R.mix?'':`<button class="btn alt" id="ff" ${R.fifty?'':'disabled'}>Comodín 50/50</button>`}<button class="btn alt" id="sk">En blanco</button>${R.mix?'<button class="btn alt" id="fin">Entregar</button>':''}</div>`}`;
+ :`<div class="row" style="margin-top:14px">${R.mix?'':`<button class="btn alt" id="ff" ${R.fifty?'':'disabled'}>☕ Café de Javier (50/50)</button>`}<button class="btn alt" id="sk">En blanco</button>${R.mix?'<button class="btn alt" id="fin">Entregar</button>':''}</div>`}`;
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
  if(done)$('#nx').onclick=()=>{R.i++;R.i<R.qs.length?qView():endRound()};
  else{const f=$('#ff');if(f)f.onclick=fifty;$('#sk').onclick=()=>answer(-1);const e=$('#fin');if(e)e.onclick=()=>{clearInterval(timer);endRound()}}
@@ -364,19 +518,19 @@ function answer(i){
  else{if(i>=0)R.bad++;R.streak=0}
  save();stats();
  if(R.mix){R.log.push({q,i});R.i++;if(R.i<R.qs.length)qView();else{clearInterval(timer);endRound()}return}
- clearInterval(timer);R.ans=i;drawQ();
+ clearInterval(timer);R.ans=i;R.rx=i>=0&&q.o[i].ok?(R.streak>=3&&R.streak%3===0?say('anita',RX.streak[0][1]+R.streak+'.'):react('ok')):i<0?react('blank'):react('bad');drawQ();
 }
 function endRound(){
  if(!R)return;clearInterval(timer);
  const n=R.qs.length,sc=Math.max(0,(R.ok-(S.pen?R.bad/5:0))*5/n),st=S.stamps[R.stop],was=st.t>=2.5&&st.s>=7.5;
  if(!R.mix)st.t=Math.max(st.t,Math.round(sc*100)/100);const pass=sc>=2.5;
- if(pass)S.xp+=R.mix?60:30;if(!R.mix&&!was&&st.t>=2.5&&st.s>=7.5)popId=R.stop;
+ if(pass)S.xp+=R.mix?60:30;if(pass&&R.mix)S.g.sim++;if(!R.mix&&!was&&st.t>=2.5&&st.s>=7.5)popId=R.stop;
  save();stats();renderStops();
  const miss=R.mix?R.log.filter(x=>x.i<0||!x.q.o[x.i].ok).map(x=>x.q).concat(R.qs.slice(R.log.length)):[];
  $('#panel').innerHTML=`<div class="result"><div class="mute">${R.mix?'Nota del simulacro':'Nota de la ronda en '+stop().city}</div><div class="big">${fmt(sc)}<span style="font-size:.4em">/5</span></div>
  <p><span class="pill ${pass?'ok':'bad'}">${pass?'Parte 1 superada':'Aún no llegas al 2,5'}</span></p>
  <p class="mute">${R.ok} aciertos, ${R.bad} fallos, ${n-R.ok-R.bad} en blanco${R.mix?', en '+mmss(R.T-Math.max(0,R.left)):''}. ${R.mix?(pass?'Buen nivel global. Los sellos se ganan en cada escala.':'Repasa abajo y practica escala por escala.'):pass?(st.s>=7.5?'Escala sellada.':'Ahora el supuesto práctico para sellar la escala.'):'Repasa las explicaciones y vuelve a intentarlo.'}</p>
- <div class="row" style="justify-content:center"><button class="btn" id="again">${R.mix?'Otro simulacro':'Otra ronda'}</button>${pass&&!R.mix&&st.s<7.5?'<button class="btn alt" id="toSup">Ir al supuesto</button>':''}</div></div>
+ <div class="row" style="justify-content:center"><button class="btn" id="again">${R.mix?'Otro simulacro':'Otra ronda'}</button>${pass&&!R.mix&&st.s<7.5?'<button class="btn alt" id="toSup">Ir al supuesto</button>':''}</div>${react(pass?'pass':'fail')}${murcia()}</div>
  ${miss.length?`<h2 style="margin-top:20px">Para repasar (${miss.length})</h2>${miss.map(q=>`<div class="expl"><strong>${q.q}</strong>Correcta: ${q.o.find(o=>o.ok).t}. ${q.e}</div>`).join('')}`:''}`;
  const m=R.mix;R=null;$('#again').onclick=()=>startRound(m);const g=$('#toSup');if(g)g.onclick=()=>setTab('sup');
 }
@@ -414,6 +568,7 @@ function supIntro(){
    if(!was&&st.t>=2.5&&st.s>=7.5)popId=s.id;
    save();stats();renderStops();
    $('#sv').insertAdjacentHTML('afterend',` <span class="pill ${sc>=7.5?'ok':'bad'}">${sc>=7.5?'Parte 2 superada':'Por debajo de 7,5'}</span>`);
+   const rb=$('#rxs');if(rb)rb.remove();$('#sv').parentNode.insertAdjacentHTML('afterend','<div id="rxs">'+(sc>=7.5?say('javier','¡Ovación en Estrasburgo! Han pedido turno de preguntas.'):react('fail'))+'</div>');
   };
  };
 }
@@ -431,6 +586,7 @@ function ofiView(){
  $('#panel').innerHTML=`<h2>Exámenes oficiales</h2>
  <p class="mute">Los ${YEARS.length} últimos tests reales, del ${YEARS[YEARS.length-1]} al ${YEARS[0]}, con sus plantillas oficiales: 50 preguntas en 60 minutos y cada fallo resta un quinto. Las preguntas anuladas se sustituyen por las de reserva, como en el examen. Puedes cambiar respuestas hasta entregar.</p>
  <div class="yrs">${YEARS.map(y=>{const k=keyOf(y),b=S.offBest[y];return `<div class="yr"><b>Test ${y}</b><span class="mute">${k?'Con plantilla oficial':'Sin plantilla'}${b!=null?' · Mejor nota '+fmt(b)+'/5':''}</span><div class="modes"><button class="btn" data-y="${y}" data-m="exam">Modo real</button><button class="btn alt" data-y="${y}" data-m="study">Modo estudio</button></div></div>`}).join('')}</div>
+ <div class="ep"><h3>🍰 El archivo de Tamara <small>Sótano -2</small></h3><span class="mute">Las preguntas oficiales que fallas, en modo estudio o en modo real, bajan aquí. Acierta una para rescatarla. Rescatadas: ${S.g.resc}.</span><div class="row"><button class="btn${S.arch.length?'':' alt'}" id="arch" ${S.arch.length?'':'disabled'}>Rescatar ${S.arch.length} ${S.arch.length===1?'pregunta':'preguntas'}</button></div></div>
  <p class="mute">Modo real: 60 minutos, sin ayudas, nota al entregar. Modo estudio: sin reloj, corrección al momento, botón i con pistas y teoría, y pulsando cada opción te explica por qué es o no es la correcta.</p>
  <h2>Lo que más cae</h2>
  <p class="mute">Las ${tot} preguntas de los ${YEARS.length} tests, agrupadas por tema. Pulsa un tema para estudiarlo en modo estudio.</p>
@@ -440,6 +596,7 @@ function ofiView(){
  <div class="row"><select id="ky" aria-label="Año">${YEARS.map(y=>`<option>${y}</option>`).join('')}</select><button class="btn alt" id="kload">Cargar plantilla</button><span class="mute" id="kmsg"></span></div>
  <textarea id="ktxt" style="min-height:90px;margin-top:8px" placeholder="1-B 2-C 3-A …"></textarea></details>`;
  document.querySelectorAll('.yr button').forEach(b=>b.onclick=()=>eStart(b.dataset.m,b.dataset.y));
+ $('#arch').onclick=()=>eStart('arch');
  document.querySelectorAll('.trow').forEach(b=>b.onclick=()=>eStart('topic',b.dataset.t));
  $('#kload').onclick=()=>{const y=$('#ky').value,k=parseKey($('#ktxt').value);
   const n=k.filter(x=>x>=0).length;if(n<50){$('#kmsg').textContent='Solo he leído '+n+' respuestas; hacen falta al menos 50.';return}
@@ -454,8 +611,9 @@ function parseKey(txt){
 }
 function eStart(mode,v){
  clearInterval(eT);
- const qs=mode==='exam'||mode==='study'?examQs(v).map(q=>Object.assign({y:v},q)):YEARS.flatMap(y=>OFF[y].filter(q=>q.t===v&&!anul(y,q)).map(q=>Object.assign({y},q)));
- E={mode,v,qs,i:0,ans:{},T:3600,left:3600,info:false,why:null};
+ const qs=mode==='arch'?archQs():mode==='exam'||mode==='study'?examQs(v).map(q=>Object.assign({y:v},q)):YEARS.flatMap(y=>OFF[y].filter(q=>q.t===v&&!anul(y,q)).map(q=>Object.assign({y},q)));
+ if(mode==='arch'){v='Archivo de Tamara';if(!qs.length){E=null;ofiView();return}}
+ E={mode,v,qs,i:0,ans:{},rx:{},T:3600,left:3600,info:false,why:null};
  if(mode==='exam')eT=setInterval(eTick,1000);
  eDraw();
 }
@@ -473,13 +631,16 @@ function eDraw(){
  <div class="qline"><p class="q">${esc(q.q)}</p>${ex?'':`<button class="ibtn" id="einfo" aria-expanded="${E.info}" aria-label="Pistas y teoría">i</button>`}</div>
  ${!ex&&E.info?`<div class="info"><h3>${esc(th.n)}</h3><p>${esc(th.m)}</p>${th.l.length?`<ul>${th.l.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul>`:''}<h3>Pista para esta pregunta</h3><p class="ai" id="tip">${aiOff?esc(aiOff):(SAMPLE?'Pensando…':'Las pistas de Claude se activan al abrir el juego desde Claude.')}</p></div>`:''}
  <div class="opts">${q.o.map((o,i)=>{let c='';if(shown&&right>=0){if(i===right)c='right';else if(i===a)c='wrong'}else if(i===a)c='sel';if(shown&&E.why===i)c+=' why';return `<button class="opt ${c}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`}).join('')}</div>
- ${shown?`<div class="expl"><strong>${right<0?'Sin plantilla del '+q.y:(a===right?'¡Correcto! Es la '+'ABCD'[right]:'No. La correcta es la '+'ABCD'[right])}</strong>${E.why==null?'Pulsa cualquier opción para ver por qué es o no es la correcta.':`<span class="ai" id="whytx">${aiOff?esc(aiOff):(SAMPLE?'Pensando…':'Las explicaciones de Claude se activan al abrir el juego desde Claude. Mientras, pulsa la i para ver la teoría.')}</span>`}</div>`:''}
- <div class="row" style="margin-top:14px"><button class="btn alt" id="eprev" ${E.i?'':'disabled'}>Anterior</button><button class="btn alt" id="enext">${E.i+1<E.qs.length?'Siguiente':'Última'}</button>${ex&&a!=null?'<button class="btn alt" id="eclr">Dejar en blanco</button>':''}<button class="btn" id="efin">${ex?'Entregar':'Terminar'}</button></div>
+ ${shown?`<div class="expl"><strong>${right<0?'Sin plantilla del '+q.y:(a===right?'¡Correcto! Es la '+'ABCD'[right]:'No. La correcta es la '+'ABCD'[right])}</strong>${E.why==null?'Pulsa cualquier opción para ver por qué es o no es la correcta.'+(E.rx[E.i]||''):`<span class="ai" id="whytx">${aiOff?esc(aiOff):(SAMPLE?'Pensando…':'Las explicaciones de Claude se activan al abrir el juego desde Claude. Mientras, pulsa la i para ver la teoría.')}</span>`}</div>`:''}
+ <div class="row" style="margin-top:14px"><button class="btn alt" id="eprev" ${E.i?'':'disabled'}>Anterior</button><button class="btn alt" id="enext">${E.i+1<E.qs.length?'Siguiente':'Última'}</button>${ex&&a!=null?'<button class="btn alt" id="eclr">Dejar en blanco</button>':''}<button class="btn" id="efin">${ex?'Entregar':E.mode==='arch'?'Salir del archivo':'Terminar'}</button></div>
  ${E.mode!=='topic'?`<div class="sheet">${E.qs.map((x,i)=>{let st='';if(!ex&&E.ans[i]!=null){const kk=keyOf(x.y);st=kk&&E.ans[i]===kk[kidx(x)]?'color:var(--ok)':'color:var(--bad)'}return `<button class="${E.ans[i]!=null?'a':''} ${i===E.i?'cur':''}" style="${st}" data-j="${i}" aria-label="Pregunta ${i+1}">${i+1}${E.ans[i]!=null?'ABCD'[E.ans[i]]:''}</button>`}).join('')}</div>`:''}`;
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
   if(shown){E.why=i;eDraw();return}
   E.ans[E.i]=i;E.why=null;
-  if(ex){if(E.i+1<E.qs.length)E.i++}else{const kk=keyOf(q.y);if(kk&&i===kk[kidx(q)]){S.xp+=10;save();stats()}}
+  if(ex){if(E.i+1<E.qs.length)E.i++}else{const kk=keyOf(q.y);S.g.stud++;
+   if(kk&&i===kk[kidx(q)]){S.xp+=10;if(E.mode==='arch'){S.arch=S.arch.filter(k=>k!==akey(q));S.g.resc++;E.rx[E.i]=react('resc')}else E.rx[E.i]=react('ok')}
+   else if(kk&&kk[kidx(q)]>=0){E.rx[E.i]=E.mode!=='arch'&&archAdd(q)?react('arch'):react('bad')}
+   save();stats()}
   eDraw()});
  const go=d=>{E.i+=d;E.why=null;eDraw()};
  $('#eprev').onclick=()=>go(-1);
@@ -516,7 +677,8 @@ function eFinish(){
  if(!E)return;clearInterval(eT);
  if(E.mode!=='exam'){E=null;if(S.tab==='ofi')ofiView();return}
  const r=grade(E.v,E.ans,E.T-Math.max(0,E.left));S.offAns[E.v]=E.ans;
- if(r.k){S.offBest[E.v]=Math.max(S.offBest[E.v]||0,Math.round(r.sc*100)/100);if(r.sc>=2.5)S.xp+=80}
+ if(r.k){S.offBest[E.v]=Math.max(S.offBest[E.v]||0,Math.round(r.sc*100)/100);if(r.sc>=2.5)S.xp+=80;
+  const k=keyOf(E.v);r.arch=0;E.qs.forEach((q,i)=>{const a=E.ans[i],c=k[kidx(q)];if(a!=null&&c>=0&&a!==c&&archAdd(q))r.arch++})}
  save();stats();E=null;
  if(S.tab==='ofi')eResult(r);else eRes=r;
 }
@@ -527,7 +689,8 @@ function eResult(r){
  $('#panel').innerHTML=`<div class="result"><div class="mute">Test oficial ${r.y}${r.used?', en '+mmss(r.used):''}</div>
  ${r.k?`<div class="big">${fmt(r.sc)}<span style="font-size:.4em">/5</span></div><p><span class="pill ${r.sc>=2.5?'ok':'bad'}">${r.sc>=2.5?'Parte 1 superada':'Aún no llegas al 2,5'}</span></p><p class="mute">${r.ok} aciertos, ${r.bad} fallos, ${r.blank} en blanco.</p>`
  :`<div class="big">${Object.keys(r.ans).length}<span style="font-size:.4em">/50</span></div><p class="mute">respuestas marcadas. Sin plantilla oficial todavía: cárgala en la pestaña para corregir este intento, que queda guardado.</p>`}
- <div class="row" style="justify-content:center"><button class="btn" id="eback">Volver a exámenes</button><button class="btn alt" id="ecopy">Copiar mi hoja</button></div></div>
+ <div class="row" style="justify-content:center"><button class="btn" id="eback">Volver a exámenes</button><button class="btn alt" id="ecopy">Copiar mi hoja</button></div>
+ ${r.k?(r.sc>=2.5?react('violeta'):react('fail')):''}${r.arch?say('tamara',r.arch+(r.arch===1?' pregunta fallada ha bajado':' preguntas falladas han bajado')+' a mi archivo. Ve a rescatarlas antes de que las pille la TRITURA-3000.'):''}${murcia()}</div>
  <p class="mute" style="overflow-wrap:anywhere">${sheet}</p>
  ${miss.length?`<h2 style="margin-top:18px">Para repasar (${miss.length})</h2>${miss.map(x=>`<div class="expl"><strong>${x.i+1}. ${esc(x.q.q)}</strong>Tu respuesta: ${r.ans[x.i]!=null?'ABCD'[r.ans[x.i]]:'en blanco'}. Correcta: ${'ABCD'[k[kidx(x.q)]]}) ${esc(x.q.o[k[kidx(x.q)]]||'')}</div>`).join('')}`:''}`;
  $('#eback').onclick=()=>ofiView();
@@ -539,7 +702,7 @@ function tribView(){
  const draw=()=>{const q=TRIB[i];
  $('#panel').innerHTML=`<h2>Ante la comisión</h2><p class="mute">Tras leer el supuesto, la comisión puede preguntarte hasta 20 minutos sobre su contenido y sobre tu perfil y su adecuación al puesto, en parte en el idioma acreditado. Responde en voz alta en unos 2 minutos y luego mira las pistas.</p>
  <div class="card"><p class="q" style="margin:0">${q[0]}</p><div class="row" style="margin-top:14px"><span class="clock" id="tc">${mmss(left)}</span><button class="btn" id="tgo">Responder</button><button class="btn alt" id="tnx">Otra pregunta</button><button class="btn alt" id="th">Ver pistas</button></div><ul class="hints" id="hl" hidden>${q[1].map(h=>`<li>${h}</li>`).join('')}</ul></div>`;
- $('#tgo').onclick=()=>{clearInterval(tribT);left=120;tribT=setInterval(()=>{left--;const e=$('#tc');if(!e){clearInterval(tribT);return}e.textContent=left>0?mmss(left):'Cierra la idea';if(left<=0){clearInterval(tribT);S.xp+=5;save();stats()}},1000)};
+ $('#tgo').onclick=()=>{clearInterval(tribT);left=120;tribT=setInterval(()=>{left--;const e=$('#tc');if(!e){clearInterval(tribT);return}e.textContent=left>0?mmss(left):'Cierra la idea';if(left<=0){clearInterval(tribT);S.xp+=5;S.g.trib++;save();stats()}},1000)};
  $('#tnx').onclick=()=>{clearInterval(tribT);left=120;let j;do{j=Math.floor(Math.random()*TRIB.length)}while(j===i);i=j;draw()};
  $('#th').onclick=()=>{$('#hl').hidden=false}};
  draw();
@@ -587,7 +750,7 @@ function basesView(){
  <div class="row"><button class="btn alt" id="reset">Borrar mi progreso</button><span class="mute" id="rmsg"></span></div></div>`;
  let armed=false;
  $('#reset').onclick=()=>{if(!armed){armed=true;$('#rmsg').textContent='Pulsa otra vez para confirmar.';return}
-  S.xp=0;S.best=0;S.drafts={};STOPS.forEach(s=>S.stamps[s.id]={t:0,s:0});save();stats();renderStops();$('#rmsg').textContent='Progreso borrado.';armed=false};
+  S.xp=0;S.best=0;S.drafts={};S.g={stud:0,resc:0,trib:0,sim:0};S.arch=[];S.mdone=[];S.fseen=null;STOPS.forEach(s=>S.stamps[s.id]={t:0,s:0});save();stats();renderStops();$('#rmsg').textContent='Progreso borrado.';armed=false};
 }
 function start(d){
  load(d);
