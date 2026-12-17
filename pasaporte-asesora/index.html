@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pasaporte de asesora</title>
-<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior, con simulacro cronometrado del test y los exámenes oficiales de 2022 a 2026 con sus plantillas, en modo real o en modo estudio con pistas, teoría y explicación de cada opción, y misiones de Anita la astronauta con su equipo de la UAEE: archivo de Tamara para repasar lo fallado, cafés de Javier y reacciones de los personajes. Incluye el diario de la furgo: un viaje de Ávila a Val Thorens, Turín, el Piamonte y la costa que se desbloquea estudiando. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado. Tiene dos modos: el formal, con test, supuestos y exámenes oficiales, y un modo aventura 3D en el que se conduce una furgo por carreteras de montaña, lagos y costa, y en cada peaje se responde una pregunta del test para avanzar.">
+<meta name="claude:search" content="Juego de estudio en forma de pasaporte para preparar el concurso de asesorías técnicas docentes en el exterior, con simulacro cronometrado del test y los exámenes oficiales de 2022 a 2026 con sus plantillas, en modo real o en modo estudio con pistas, teoría y explicación de cada opción, y misiones de Anita la astronauta con su equipo de la UAEE: archivo de Tamara para repasar lo fallado, cafés de Javier y reacciones de los personajes. Incluye el diario de la furgo: un viaje de Ávila a Val Thorens, Turín, el Piamonte y la costa que se desbloquea estudiando. Se viaja por tres escalas, Sofía, Ottawa y Varsovia, y en cada una se consigue un sello superando un test cronometrado y un supuesto práctico autocorregido. Incluye simulador de preguntas de la comisión con cronómetro y resumen de las bases. Parecido a un quiz de preguntas tipo test con progreso guardado. Tiene dos modos: el formal, con test, supuestos y exámenes oficiales, y un modo aventura 3D de diez etapas en el que se conduce una furgo por montaña, lagos, Turín y la costa, y Anita baja esquiando las pistas azul, roja y negra de Val Thorens; en cada peaje o control se responde una pregunta, por defecto de los exámenes oficiales, en modo examen sin ayudas o en modo aprendizaje con teoría, pistas y explicaciones, mientras los compañeros comentan por radio durante la etapa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -338,7 +338,7 @@ const ROLE='Eres un preparador experto del concurso de asesores técnicos docent
 function aiErr(e){if(e&&e.code==='not_granted'){aiOff='Las explicaciones de Claude no están disponibles en esta vista.';return aiOff}if(e&&e.code==='rate_limited')return 'Demasiadas consultas seguidas. Espera un momento y vuelve a pulsar.';return 'No se pudo generar la explicación. Vuelve a pulsar en un momento.'}
 const CRIT=[['Rigor analítico','Precisión, coherencia y buena expresión; analiza la situación; sabe planificar y evaluar proyectos.'],['Conocimiento de la Acción Educativa Exterior','Objetivos de la AEE; organización y fines de sus centros y programas; instrumentos jurídicos para acuerdos.'],['Perfil profesional','Propuestas originales, innovadoras y viables; trabajo en equipo; negociación de políticas educativas.'],['Adecuación al puesto','Integración y papel representativo; fluidez y registros en el idioma; asesoramiento sobre programas, materiales y currículo; iniciativa con la Consejería y el profesorado del país.'],['Competencia digital','Plataformas y gestores web; difusión en redes y medios respetando la propiedad intelectual y el estilo institucional; fuentes de documentación.']];
 const KEY='pasaporte-asesora-v1';
-let S={xp:0,best:0,stamps:{bg:{t:0,s:0},ca:{t:0,s:0},pl:{t:0,s:0}},drafts:{},keys:{},offAns:{},offBest:{},pen:true,stop:'bg',tab:'mis',g:{stud:0,resc:0,trib:0,sim:0},arch:[],mdone:[],mode:'formal',snd:true,adv:{max:0,best:{},src:'mix'}};
+let S={xp:0,best:0,stamps:{bg:{t:0,s:0},ca:{t:0,s:0},pl:{t:0,s:0}},drafts:{},keys:{},offAns:{},offBest:{},pen:true,stop:'bg',tab:'mis',g:{stud:0,resc:0,trib:0,sim:0},arch:[],mdone:[],mode:'formal',snd:true,adv:{max:0,best:{},src:'oficial',learn:false,v:2}};
 let E=null,eT=null,eRes=null,R=null,timer=null,supT=null,tribT=null,popId=null;
 const $=s=>document.querySelector(s);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -354,16 +354,16 @@ function floatTxt(el,t){if(!el)return;const r=el.getBoundingClientRect(),d=docum
 const CAST={anita:['Anita la astronauta','🚀','#d9aa3f'],javier:['Javier','☕','#2f8f83'],elena:['Elena','📎','#7a4fb5'],laura:['Laura','📊','#c2410c'],sara:['Sara','🌐','#2563eb'],zapico:['Zapico','🚌','#15803d'],tamara:['Tamara','🍰','#be185d'],mariano:['Mariano','🛂','#64748b'],violeta:['Violeta','📞','#b91c1c'],abelardo:['Abelardo','✈️','#0e7490'],murcia:['El señor de Murcia (llamada)','📱','#a16207'],copi:['El copiloto','🚐','#475569']};
 function say(w,t){const c=CAST[w];return `<div class="say${w==='murcia'||w==='violeta'?' call':''}"><span class="av" style="--a:${c[2]}" aria-hidden="true">${c[1]}</span><p><b>${c[0]}</b>${esc(t)}</p></div>`}
 const RX={
- ok:[['javier','¡Eso es! Un café a tu salud.'],['laura','Lo apunto en el gráfico de tarta. Ya es una tarta entera.'],['sara','¡Correcta! Te la traduzco al klingon, por si acaso.'],['zapico','Bien hecho. Yo hoy he conseguido encender el ordenador: cada uno tiene sus logros.'],['mariano','Acreditación correcta. Pasa, pasa… y no aterrices en las plantas.'],['elena','Correcta, y sin confundir ni una institución. Estoy muy orgullosa.']],
- bad:[['elena','Vuelve a leer el enunciado despacito. ¿Te lo apunto en la mano?'],['violeta','¡¡ANA!! ¿Eso es lo que pone en la norma?'],['zapico','Tranquila: ocho horas de autobús desde Asturias y aquí sigo, con humor.'],['abelardo','Yo también me he perdido. ¿Esto era la puerta B?']],
- arch:[['tamara','Esta me la llevo al archivo… ¡crrrsh! Bájala a rescatar antes de que la pille la TRITURA-3000.'],['tamara','¿Un pastelito de consolación? La pregunta, al sótano -2. Ve a rescatarla luego.']],
- resc:[['tamara','¡Rescatada! Ay, ¿era importante? Te guardo un pastel.'],['javier','¡Rescatada del archivo! Una menos para la trituradora.']],
- blank:[['javier','En blanco no resta. A veces no contestar es lo más listo.']],
+ ok:[['javier','¡Toma ya! Esto se celebra con café. Con otro. Llevo seis, pero esto se celebra.'],['laura','Lo meto en el informe: anexo 14, subapartado «Ana lo peta». Con gráfico de tarta.'],['sara','¡Correcta! En klingon se dice «Qapla’». En búlgaro aún lo estoy mirando.'],['zapico','Mira tú. Yo hoy he conseguido que el autobús parara en mi pueblo. Cada uno tiene sus logros.'],['mariano','Acreditación verificada. Puede pasar. Las plantas no, las plantas se quedan donde están.'],['elena','Correctísima. Te lo apunto en la mano para que no se te olvide lo lista que eres.'],['tamara','¡Bien! Esta no baja al sótano. La TRITURA-3000 se queda sin merienda.'],['abelardo','¡Bravo, Ana! Por cierto, ¿esto es la puerta B? Llevo dos horas aquí.'],['copi','Acierto registrado. Pongo la música de los créditos finales, pero bajito.']],
+ bad:[['elena','Uy. Vuelve a leer el enunciado despacito, palabra por palabra. Te lo apunto en la mano, en la otra.'],['violeta','¡¡ANA!! ¿Eso dónde lo has leído? ¿En el horóscopo?'],['zapico','Tranquila. Yo una vez cogí el autobús de Oviedo y aparecí en Lugo. Se sobrevive.'],['abelardo','Yo también me he perdido. ¿Esto era la puerta B o la terminal 4?'],['javier','Fallo técnico. Nada que un café no arregle. O dos. Te dejo el termo.'],['mariano','¡Alto! Esa respuesta no tiene acreditación. Media vuelta.'],['sara','Esa opción en klingon significa «trampa». Bueno, casi todo en klingon significa «trampa».']],
+ arch:[['tamara','¡Uuuh, fallada! Al sótano -2 que va. ¡Crrrsh! …No, tranquila, todavía no la he triturado. Todavía.'],['tamara','Esta me la quedo, que hace juego con mis pasteles. Bájala a rescatar antes de que la TRITURA-3000 se despierte.'],['tamara','Archivada con el resto de cosas que nadie entiende: el wifi de la tercera y esta pregunta. Rescátala luego.']],
+ resc:[['tamara','¡Rescatada! La TRITURA-3000 me mira fatal. Te guardo un pastel por las molestias.'],['javier','¡Rescate épico! Una menos para la trituradora. Esto merece café con churros.'],['elena','¡Del sótano a la gloria! Estoy muy orgullosa. Muy, muy orgullosa.']],
+ blank:[['javier','En blanco no resta. A veces la jugada más lista es la que no se hace. Y tomar café.'],['zapico','Bien visto. Cuando no sé qué autobús coger, no cojo ninguno. Funciona regular.'],['elena','Ni sumas ni restas. Te lo apunto en la mano: «repasar esta».']],
  streak:[['anita','¡Jetpack activado! Racha de ']],
- pass:[['javier','¡Ovación! Así se hace en la UAEE.'],['laura','Resultado archivado con índice, anexos y gráfico de tarta.'],['abelardo','¡Firmado! Gran trabajo, Ana. ¿Alguien sabe en qué terminal estoy?']],
- fail:[['zapico','Hoy no ha salido. Mañana, otro autobús.'],['javier','Tranquila, tengo más cafés. Repasa lo de abajo y vuelve.'],['elena','Lo repasamos juntas. Con glosario de siglas incluido.']],
+ pass:[['javier','¡Ovación en la UAEE! Han sacado hasta las galletas buenas, las del cajón secreto.'],['laura','Resultado archivado con índice, tres anexos, glosario y gráfico de tarta. La tarta entera, para ti.'],['abelardo','¡Firmado y sellado, Ana! Gran trabajo. Y ahora, ¿alguien sabe en qué terminal estoy?'],['mariano','Aprobado. Le concedo acreditación permanente. Las plantas siguen prohibidas.'],['sara','¡Aprobado! Lo he anunciado en cinco idiomas y en klingon. Los klingon lo han celebrado a su manera.']],
+ fail:[['zapico','Hoy no ha salido. Mañana, otro autobús. Yo cojo ocho al día y mírame.'],['javier','Tranquila, tengo más cafés que preguntas tiene el BOE. Repasa lo de abajo y vuelve.'],['elena','Lo repasamos juntas. Con glosario de siglas, rotuladores y paciencia infinita.'],['tamara','Las que has fallado me las llevo al sótano a que tomen el aire. Baja a rescatarlas cuando quieras.']],
  violeta:[['violeta','¿¡Aprobado!? ¿Sin grapar? ¿Sin 40 copias?'],['violeta','¡Quiero el informe del examen ANTES del examen!']],
- murcia:['Acho, Ana, ¿ya ha salido lo de Bulgaria? ¿Y lo de Canadá? ¿Y lo de Polonia?','Soy yo, el de Murcia. ¿Hay plaza de asesor para enseñar a hacer zarangollo?','Ana, que me he enterado de que te examinas. Apúntame a mí también: sé decir «Servus»… y «paella».','¿Y lo mío? Lo suyo, Ana, lo suyo. ¿Ya está?']
+ murcia:['Acho, Ana, ¿ya ha salido lo de Bulgaria? ¿Y lo de Canadá? ¿Y lo de Polonia? ¿Y lo mío?','Ana, te llamo desde el bancal. Aquí hay cobertura si me subo al limonero. ¿Cómo va lo suyo?','Ana, que mi cuñado dice que en Polonia no hay zarangollo. ¿Tú lo puedes arreglar desde la asesoría?','Soy yo, el de Murcia. ¿Hay plaza de asesor para enseñar a hacer zarangollo?','Ana, que me he enterado de que te examinas. Apúntame a mí también: sé decir «Servus»… y «paella».','¿Y lo mío? Lo suyo, Ana, lo suyo. ¿Ya está?']
 };
 const react=k=>{const r=pick(RX[k]);return say(r[0],r[1])};
 const murcia=()=>Math.random()<.45?say('murcia',pick(RX.murcia)):'';
@@ -393,7 +393,7 @@ const MIS=[
  {t:'¡Despegue!',sub:'Sofía, Ottawa y Varsovia',tab:'test',btn:'Ver la ruta',goal:'Sella las tres escalas: test y supuesto aprobados en cada una.',v:()=>STOPS.filter(s=>S.stamps[s.id].t>=2.5&&S.stamps[s.id].s>=7.5).length,n:3,
   d:[['abelardo','Con las tres escalas selladas, el pasaporte está listo. ¿Sofía era la puerta B?'],['anita','¡Bulgaria, Canadá y Polonia! Esta astronauta despega.']],
   o:['anita','¡LO CONSEGUIMOS! Rumbo al exterior.']},
- {t:'Aventura en furgo',sub:'Modo aventura 3D',adv:true,btn:'Ir a la aventura',goal:'Completa las seis etapas del viaje en furgo 3D.',v:()=>S.adv?S.adv.max:0,n:6,
+ {t:'Aventura en furgo',sub:'Modo aventura 3D',adv:true,btn:'Ir a la aventura',goal:'Completa las diez etapas del viaje 3D: furgo, pistas de Val Thorens y vuelta.',v:()=>S.adv?S.adv.max:0,n:10,
   d:[['copi','¿Nos vamos en furgo? Cada peaje es una pregunta del test.'],['anita','¡Ávila, Val Thorens, Turín, el Piamonte y la costa! Arranca.']],
   o:['copi','Seis etapas y ni un cono en el parabrisas. Bueno, alguno.']}
 ];
@@ -683,22 +683,37 @@ function eDraw(){
  if(!ex&&E.info&&SAMPLE&&!aiOff)aiTip(q);
  if(shown&&E.why!=null&&SAMPLE&&!aiOff)aiWhy(q,E.why,right);
 }
+const TIPQ='\n\nDa una pista para razonar esta pregunta SIN revelar ni insinuar cuál es la opción correcta. Tres líneas breves:\nQué te preguntan: (una frase)\nPista: (una o dos frases: qué distinguir entre las opciones o qué trampa suele haber)\nDónde estudiarlo: (la norma y el apartado concreto solo si estás seguro)\nMáximo 90 palabras.';
+const WHYQ=right=>'\n\nSegún la plantilla oficial del Ministerio, la respuesta correcta es la '+'ABCD'[right]+'. No la contradigas.\nExplica cada opción: por qué la correcta lo es y por qué cada una de las otras no lo es (qué dato falla, qué confunde o de qué otra norma o figura viene). Entre 30 y 70 palabras por opción. Responde solo con un objeto JSON con las claves "A", "B", "C" y "D" y el texto de cada explicación como valor.';
+const AIP={};
+/* Pista de Claude para una pregunta oficial: promesa con el texto (en caché local). */
+function tipText(q){
+ const key=tkey(q,'tip'),c=lget(key);
+ if(c)return Promise.resolve(c);
+ if(!SAMPLE||aiOff)return Promise.reject({code:aiOff?'not_granted':'off'});
+ if(AIP[key])return AIP[key];
+ return AIP[key]=SAMPLE(ROLE+qtext(q)+TIPQ,{modelTier:'default'}).then(r=>{delete AIP[key];const t=(r&&r.text||'').trim();if(!t)throw {};lset(key,t);return t},e=>{delete AIP[key];throw e});
+}
+/* Por qué sí / por qué no de cada opción, siempre con la plantilla oficial como verdad. */
+function whyText(q,right){
+ const key=tkey(q,'why'),c=lget(key);
+ if(c&&c.length)return Promise.resolve(c);
+ if(!SAMPLE||aiOff)return Promise.reject({code:aiOff?'not_granted':'off'});
+ if(AIP[key])return AIP[key];
+ return AIP[key]=SAMPLE(ROLE+qtext(q)+WHYQ(right),{modelTier:'default'}).then(r=>{
+  delete AIP[key];const m=(r&&r.text||'').match(/\{[\s\S]*\}/);let o=null;try{o=m&&JSON.parse(m[0])}catch(e){}
+  if(!o)throw {code:'parse'};const arr=['A','B','C','D'].map(x=>String(o[x]||''));lset(key,arr);return arr},e=>{delete AIP[key];throw e});
+}
+const aiMsg=e=>e&&e.code==='parse'?'No se pudo leer la explicación. Pulsa de nuevo la opción.':e&&e.code==='off'?'Las explicaciones de Claude no están disponibles en esta vista.':aiErr(e);
 function aiTip(q){
- const key=tkey(q,'tip'),c=lget(key),put=t=>{const e=$('#tip');if(e&&E&&E.qs[E.i]===q)e.textContent=t};
- if(c)return put(c);
- SAMPLE(ROLE+qtext(q)+'\n\nDa una pista para razonar esta pregunta SIN revelar ni insinuar cuál es la opción correcta. Tres líneas breves:\nQué te preguntan: (una frase)\nPista: (una o dos frases: qué distinguir entre las opciones o qué trampa suele haber)\nDónde estudiarlo: (la norma y el apartado concreto solo si estás seguro)\nMáximo 90 palabras.',{modelTier:'default'}).then(r=>{const t=(r&&r.text||'').trim();if(t){lset(key,t);put(t)}else put('No llegó la pista. Vuelve a abrir la i.')}).catch(e=>put(aiErr(e)));
+ const put=t=>{const e=$('#tip');if(e&&E&&E.qs[E.i]===q)e.textContent=t};
+ tipText(q).then(put,e=>put(e&&e.code?aiMsg(e):'No llegó la pista. Vuelve a abrir la i.'));
 }
 function aiWhy(q,i,right){
- const key=tkey(q,'why'),c=lget(key),put=t=>{const e=$('#whytx');if(e&&E&&E.qs[E.i]===q&&E.why===i)e.textContent=t};
- if(c&&c[i])return put(c[i]);
- if(aiWhy.busy===key)return;aiWhy.busy=key;
- SAMPLE(ROLE+qtext(q)+'\n\nSegún la plantilla oficial del Ministerio, la respuesta correcta es la '+'ABCD'[right]+'. No la contradigas.\nExplica cada opción: por qué la correcta lo es y por qué cada una de las otras no lo es (qué dato falla, qué confunde o de qué otra norma o figura viene). Entre 30 y 70 palabras por opción. Responde solo con un objeto JSON con las claves "A", "B", "C" y "D" y el texto de cada explicación como valor.',{modelTier:'default'}).then(r=>{
-  aiWhy.busy=null;const m=(r&&r.text||'').match(/\{[\s\S]*\}/);let o=null;try{o=m&&JSON.parse(m[0])}catch(e){}
-  if(!o){put('No se pudo leer la explicación. Pulsa de nuevo la opción.');return}
-  const arr=['A','B','C','D'].map(x=>String(o[x]||''));lset(key,arr);
-  if(E&&E.qs[E.i]===q&&E.why!=null)put(arr[E.why]);
- }).catch(e=>{aiWhy.busy=null;put(aiErr(e))});
+ const put=t=>{const e=$('#whytx');if(e&&E&&E.qs[E.i]===q&&E.why===i)e.textContent=t};
+ whyText(q,right).then(a=>{if(E&&E.qs[E.i]===q&&E.why!=null)put(a[E.why])},e=>put(aiMsg(e)));
 }
+
 function grade(y,ans,used){
  const k=keyOf(y),qs=examQs(y);let ok=0,bad=0;
  if(k)qs.forEach((q,i)=>{const a=ans[i],r=k[kidx(q)];if(a==null||r<0)return;if(a===r)ok++;else bad++});
@@ -781,7 +796,7 @@ function basesView(){
  <div class="row"><button class="btn alt" id="reset">Borrar mi progreso</button><span class="mute" id="rmsg"></span></div></div>`;
  let armed=false;
  $('#reset').onclick=()=>{if(!armed){armed=true;$('#rmsg').textContent='Pulsa otra vez para confirmar.';return}
-  S.xp=0;S.best=0;S.drafts={};S.g={stud:0,resc:0,trib:0,sim:0};S.arch=[];S.mdone=[];S.fseen=null;S.adv={max:0,best:{},src:'mix'};STOPS.forEach(s=>S.stamps[s.id]={t:0,s:0});save();stats();renderStops();$('#rmsg').textContent='Progreso borrado.';armed=false};
+  S.xp=0;S.best=0;S.drafts={};S.g={stud:0,resc:0,trib:0,sim:0};S.arch=[];S.mdone=[];S.fseen=null;S.adv={max:0,best:{},src:'oficial',learn:false,v:2};STOPS.forEach(s=>S.stamps[s.id]={t:0,s:0});save();stats();renderStops();$('#rmsg').textContent='Progreso borrado.';armed=false};
 }
 /* ---------- Modo aventura 3D ---------- */
 let ADV=null,advLoading=false;const ADV_SEEN=new Set();
@@ -799,12 +814,12 @@ function loadAdv(){
  box.innerHTML='<div class="advload"><b>Cargando la carretera en 3D…</b><span class="mute">Arrancando la furgo.</span></div>';
  const add=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>ko(new Error(src));document.body.appendChild(t)});
  (window.THREE?Promise.resolve():add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'))
- .then(()=>window.Aventura?0:add('aventura.js?v=1'))
+ .then(()=>window.Aventura?0:add('aventura.js?v=2'))
  .then(()=>{advLoading=false;ADV=window.Aventura(advApi(box));if(S.mode==='adv')ADV.start()})
  .catch(()=>{advLoading=false;box.innerHTML='<div class="advload"><b>No se pudo arrancar el modo aventura.</b><span class="mute">Hace falta conexión y un navegador con gráficos 3D (WebGL).</span><div class="row" style="justify-content:center"><button class="btn" id="advRetry">Reintentar</button><button class="btn alt" id="advBack">Volver al modo formal</button></div></div>';$('#advRetry').onclick=loadAdv;$('#advBack').onclick=()=>setMode('formal')});
 }
 function advQs(n){
- const src=S.adv.src||'mix',city=s=>(STOPS.find(x=>x.id===s)||{}).city||'';
+ const src=S.adv.src||'oficial',city=s=>(STOPS.find(x=>x.id===s)||{}).city||'';
  const own=()=>shuffle(Q.filter(q=>src!=='propio'||q[0]===S.stop)).map(q=>{const o=shuffle(q[2].map((t,i)=>({t,ok:i===0})));return {id:'q'+Q.indexOf(q),qh:q[1],oh:o.map(x=>x.t),c:o.findIndex(x=>x.ok),eh:q[3],tag:'Banco propio · '+city(q[0])}});
  const off=()=>OFF?shuffle(YEARS.flatMap(y=>{const k=keyOf(y);return k?OFF[y].filter(q=>k[kidx(q)]>=0).map(q=>({id:'o'+akey(Object.assign({y},q)),qh:esc(q.q),oh:q.o.map(esc),c:k[kidx(q)],eh:'',tag:'Test oficial '+y+(q.r?', reserva '+q.n:', n.º '+q.n),off:Object.assign({y},q)})):[]})):[];
  let pool;
@@ -820,12 +835,24 @@ function advResult(it,i){
  save();stats();return {ok,html};
 }
 function advApi(root){
- if(!S.adv)S.adv={max:0,best:{},src:'mix'};
- return {root,esc,say,sfx,
+ if(!S.adv)S.adv={max:0,best:{},src:'oficial',learn:false,v:2};
+ const A=S.adv;
+ if(A.v!==2){/* partidas guardadas antes de las etapas de esquí: estrellas por etapa y preguntas oficiales por defecto */
+  const ids=['avila','subida','avigliana','piamonte','costa','luces'],nb={};
+  Object.keys(A.best||{}).forEach(k=>{const id=ids[+k]||k;if(A.best[k]>0)nb[id]=A.best[k]});
+  A.best=nb;A.max=0;A.src='oficial';A.learn=!!A.learn;A.v=2;save();
+ }
+ const th=it=>{const t=it.off?THEORY[it.off.t]||THEORY.Otros:null;return t&&{n:t.n,m:t.m,l:t.l}};
+ return {root,esc,say,sfx,cast:w=>CAST[w],
   sound:()=>S.snd!==false,toggleSound:()=>{S.snd=S.snd===false;save();$('#mS').textContent=S.snd?'🔊':'🔇';return S.snd},
-  state:()=>S.adv,setSrc:v=>{S.adv.src=v;save()},stopName:()=>stop().city,
+  state:()=>S.adv,setSrc:v=>{S.adv.src=v;save()},setLearn:v=>{S.adv.learn=!!v;save()},stopName:()=>stop().city,
   questions:advQs,result:advResult,
-  stageDone:(i,r)=>{const A=S.adv,first=!(A.best[i]>0);A.best[i]=Math.max(A.best[i]||0,r.stars);A.max=Math.max(A.max,Math.min(5,i+1));if(i===5)A.max=6;let xp=40+(r.stars===3?20:0)+(first?40:0)+(i===5&&first?150:0);S.xp+=xp;save();stats();return xp},
+  theory:th,
+  ai:()=>!!SAMPLE&&!aiOff,
+  tip:it=>it.off?tipText(it.off).catch(e=>{throw aiMsg(e)}):Promise.reject(''),
+  why:it=>it.off?whyText(it.off,it.c).catch(e=>{throw aiMsg(e)}):Promise.reject(''),
+  progress:n=>{if(n>S.adv.max){S.adv.max=n;save();checkMis()}},
+  stageDone:(id,r)=>{const A=S.adv,first=!(A.best[id]>0);A.best[id]=Math.max(A.best[id]||0,r.stars);A.max=Math.max(A.max,r.max);let xp=40+(r.stars===3?20:0)+(first?40:0)+(r.last&&first?150:0);S.xp+=xp;save();stats();return xp},
   exit:()=>setMode('formal')};
 }
 function start(d){
