@@ -814,7 +814,7 @@ function loadAdv(){
  box.innerHTML='<div class="advload"><b>Cargando la carretera en 3D…</b><span class="mute">Arrancando la furgo.</span></div>';
  const add=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>ko(new Error(src));document.body.appendChild(t)});
  (window.THREE?Promise.resolve():add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'))
- .then(()=>window.Aventura?0:add('aventura.js?v=2'))
+ .then(()=>window.Aventura?0:add('aventura.js?v=3'))
  .then(()=>{advLoading=false;ADV=window.Aventura(advApi(box));if(S.mode==='adv')ADV.start()})
  .catch(()=>{advLoading=false;box.innerHTML='<div class="advload"><b>No se pudo arrancar el modo aventura.</b><span class="mute">Hace falta conexión y un navegador con gráficos 3D (WebGL).</span><div class="row" style="justify-content:center"><button class="btn" id="advRetry">Reintentar</button><button class="btn alt" id="advBack">Volver al modo formal</button></div></div>';$('#advRetry').onclick=loadAdv;$('#advBack').onclick=()=>setMode('formal')});
 }

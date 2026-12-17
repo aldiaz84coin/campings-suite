@@ -50,6 +50,21 @@ const STAGES = [
   chat:[['elena','Muy orgullosa. Ya lo he dicho, pero lo repito porque es verdad.'],['abelardo','¡Ya veo las luces! ¿Es la puerta B? ¡ES LA PUERTA B! …No, es Navidad.'],['murcia','¡Ana! Que estoy en la plaza con el zarangollo. Se está quedando frío. ¿Y lo mío?'],['mariano','Las luces tienen acreditación. Las he revisado una a una. Las seis mil.'],['tamara','Fin de viaje: el archivo está vacío. La TRITURA-3000 llora en el sótano.']],
   photo:['luces','Fin de ruta… por ahora'],end:['anita','Misión furgo cumplida. Próxima parada: asesora técnica en el exterior. Houston, ¡a por la plaza!']}
 ];
+/* Los compañeros salen a la carretera: cartel, frase y, algunos, una jugada. */
+const CAMEO = {
+ javier:{sign:'CAFÉ PARA ANA',jacket:'#2f8f83',hair:'#3b2a1f',prop:'cup',act:'cafe',l:['¡Ana! ¡Café al vuelo! ¡Cógelo, que está recién hecho!','¡Te lanzo un cortado! Si fallas, tranquila: llevo cuarenta en el maletero.','¡Café de emergencia! Lo he calentado con el motor de la furgo.']},
+ violeta:{sign:'¿Y MIS 40 COPIAS?',jacket:'#b91c1c',hair:'#7a1f1f',prop:'papers',act:'copies',l:['¡¡ANA!! ¡Toma mis cuarenta copias! ¡Esquívalas, pero NO las arrugues!','¡¡ANA!! ¡Fírmame esto! ¡Y esto! ¡Y ESTO! ¡¿Por qué no frenas?!','¡¡ANAAA!! ¡Que el informe era para AYER!']},
+ mariano:{sign:'¡ALTO! ACREDITACIÓN',jacket:'#475569',hair:'#1f2937',prop:'stop',cap:true,l:['¡ALTO! ¿Acreditación? …¿Astronauta? Pase. Pero sin tostadoras.','¡Alto ahí! Zona sin tostadoras, sin plantas y sin aterrizajes.','¡Alto! …Nada, que la saludo. Es que me gusta decir «alto».']},
+ tamara:{sign:'PASTELES · TRITURA-3000',jacket:'#be185d',hair:'#c9a227',prop:'cake',act:'sello',l:['¡Pastelitos y estrellas para el camino! ¡Cógelas antes de que las triture!','¡Ana! La TRITURA-3000 se ha escapado. Si ves papeles volando… era ella. ¡Crrrsh!','He subido del sótano solo para verte. Hacía tres años que no veía el sol.']},
+ zapico:{sign:'ASTURIAS · 8 H DE BUS',jacket:'#15803d',hair:'#222222',prop:'bus',l:['¡Ana! Ocho horas de autobús para verte pasar dos segundos. Ha merecido la pena.','Mi autobús se ha averiado. Otra vez. Cada uno tiene sus logros.','¡Ánimo, Ana! Yo he venido haciendo dedo desde Oviedo. Bueno, desde León.']},
+ murcia:{sign:'¿Y LO MÍO?',jacket:'#a16207',hair:'#9ca3af',prop:'phone',act:'ring',l:['¡ACHO, ANA! ¡Para un momento! ¿Y lo mío? ¡LO SUYO, ANA!','¡Ana! Te he traído zarangollo. ¡Frena! …No frena. Bueno, te lo guardo.','¡He venido desde Murcia en persona! Que por teléfono no me lo cogías.']},
+ elena:{sign:'¡MUY ORGULLOSA!',jacket:'#7a4fb5',hair:'#5a3a22',prop:'board',l:['¡Te lo he apuntado en la mano! ¡Y en la pancarta! ¡MUY ORGULLOSA!','¡Respira, lee las cuatro opciones y repasa las siglas! …¡Y saluda!','¡Esa es mi Ana! Lo he dicho tan alto que me ha oído Bulgaria.']},
+ laura:{sign:'ANEXO 27 BIS',jacket:'#c2410c',hair:'#111111',prop:'folder',l:['¡Ana! ¡Te he traído el anexo 27! Bueno, el 27 bis. Con gráfico de tarta.','¡Saluda, que sales en el informe! Página 340, foto a color.','¡Tengo una carpeta roja solo para tus aciertos! Ya no cierra.']},
+ sara:{sign:'QAPLA’!',jacket:'#2563eb',hair:'#d9a066',prop:'flag',l:['¡Qapla’! Es klingon: significa «éxito». O «cuidado con el cono».','¡Te animo en cinco idiomas! ¡Ánimo, courage, coraggio, Mut… y Qapla’!','He traducido tu nombre al klingon. Suena a trueno. Me encanta.']},
+ abelardo:{sign:'¿PUERTA B?',jacket:'#0e7490',hair:'#f1c9a5',prop:'case',l:['¡Ana! ¿Esto es la puerta B? ¡Llevo aquí desde el martes!','¿Alguien ha visto la terminal 4? Tengo maleta y pasaporte; me falta el aeropuerto.','¡Ana! Si ves un avión, dile que lo estoy esperando aquí.']}
+};
+const CAMS = {avila:['mariano','javier','murcia','zapico'],subida:['zapico','sara','tamara','abelardo'],azul:['elena','javier','tamara'],roja:['violeta','laura','sara','javier'],negra:['mariano','murcia','elena','zapico'],
+ avigliana:['javier','sara','abelardo','laura'],turin:['tamara','laura','mariano','murcia'],piamonte:['elena','violeta','javier','zapico'],costa:['violeta','sara','laura','abelardo'],luces:['murcia','elena','abelardo','javier','tamara']};
 /* Lo que dicen los compañeros durante la etapa (solo juego, nunca contenido de examen). */
 const EV = {
  cone:[['copi','¡Cono! Ese era de los buenos, de obra oficial.'],['mariano','¡Alto! Ese cono tenía acreditación. Y nombre: se llamaba Paco.'],['zapico','Tranquila. Mi autobús se lleva tres por viaje.']],
@@ -147,6 +162,12 @@ if (!document.getElementById('avcss')) {
 .av-radio .ra{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--a);box-shadow:0 0 0 3px #fff}
 .av-radio p{margin:0;font-size:14px;line-height:1.3}.av-radio b{display:block;font-size:12px;color:var(--a)}
 @keyframes avr{from{transform:translateY(14px) scale(.96);opacity:0}}
+.av-b3{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:#fffaf0;color:#24161d;border-radius:14px;padding:7px 11px;width:max-content;max-width:min(250px,60%);font-size:14px;line-height:1.3;box-shadow:0 8px 22px rgb(0 0 0/.35);pointer-events:none;border:2px solid var(--a);animation:avb .3s ease-out}
+.av-b3::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--a)}
+.av-b3 b{display:block;font-size:12px;color:var(--a)}
+@keyframes avb{from{opacity:0;margin-top:10px}}
+.av-card .say p{background:#ffffff;border-color:#e3d3b5;color:#24161d}.av-card .say p b{color:#6b5560}
+.av-card .say .av{background:color-mix(in srgb,var(--a) 22%,#ffffff)}
 .av-mode{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-weight:700;margin-top:8px}
 .av-mode button{border:2px solid #4f0f20;background:#fff;border-radius:12px;padding:8px 12px;min-height:44px;color:#3a2229;font-weight:700;text-align:left}
 .av-mode button small{display:block;font-weight:500;color:#6b5560}
@@ -158,7 +179,8 @@ if (!document.getElementById('avcss')) {
 .av-tag{display:inline-block;background:#e8f1ff;color:#1f3b73;border-radius:999px;padding:2px 8px;font-size:12px}
 @media(max-width:600px){.av-radio{left:78px;right:78px;bottom:12px}.av-radio p{font-size:12px}.av-radio .ra{width:30px;height:30px;font-size:16px}}
 @media(max-width:600px){.avw{height:80vh;min-height:520px;border-radius:12px}.av-chip{font-size:12px;padding:4px 8px;min-height:30px}.av-fuel{width:56px}.av-qt{font-size:16px}.av-card{padding:14px}.av-pad button{width:58px;height:58px}}
-@media(prefers-reduced-motion:reduce){.av-count,.av-pop,.av-radio>div{animation:none}}`;
+@media(prefers-reduced-motion:reduce){.av-count,.av-pop,.av-radio>div,.av-b3{animation:none}}
+@media(max-width:600px){.av-b3{font-size:12px;padding:5px 8px;max-width:62%}}`;
  document.head.appendChild(st);
 }
 root.innerHTML = `<div class="avw idle"><canvas aria-label="Carretera en 3D con la furgo"></canvas>
@@ -300,6 +322,37 @@ function person(o) {
  }
  g.userData.body = body; g.scale.setScalar(o.k || 1.25); return g;
 }
+function crew(w, side) {
+ const c = CAMEO[w], g = new T.Group(), body = new T.Group(); g.add(body);
+ for (const s of [-1, 1]) { mk('box', '#2b2f36', [.3, .95, .32], [s * .2, .48, 0], body); mk('box', '#1d1f22', [.32, .14, .46], [s * .2, .07, .06], body) }
+ mk('box', c.jacket, [.86, 1, .5], [0, 1.45, 0], body);
+ mk('sph', '#f1c9a5', [.6, .64, .6], [0, 2.25, 0], body);
+ mk('sph', c.hair, [.64, .44, .64], [0, 2.43, -.05], body);
+ for (const s of [-1, 1]) mk('sph', '#1d1f22', [.08, .08, .05], [s * .12, 2.3, .29], body);
+ mk('box', '#b5534a', [.18, .05, .04], [0, 2.1, .3], body);
+ if (c.cap) { mk('cyl', '#1f2a44', [.68, .18, .68], [0, 2.55, 0], body); mk('box', '#1f2a44', [.5, .05, .3], [0, 2.48, .35], body) }
+ if (w === 'abelardo') for (const s of [-1, 1]) mk('tor', '#111111', [.4, .4, .4], [s * .13, 2.3, .3], body);
+ const armL = new T.Group(), armR = new T.Group(); armL.position.set(-.52, 1.85, 0); armR.position.set(.52, 1.85, 0); body.add(armL, armR);
+ mk('box', c.jacket, [.22, .8, .24], [0, -.36, 0], armL); mk('box', c.jacket, [.22, .8, .24], [0, -.36, 0], armR);
+ armL.rotation.z = -2.6; armR.rotation.z = 2.6;
+ const sg = new T.Group(); sg.position.set(0, 3.25, .05); body.add(sg);
+ for (const s of [-1, 1]) mk('box', '#8b6a4a', [.07, 1.1, .07], [s * .62, -.5, 0], sg);
+ const tex = signTex(c.sign, '#fffaf0', c.jacket), geo = new T.PlaneGeometry(2.4, .46), mat = new T.MeshBasicMaterial({map: tex, side: T.DoubleSide});
+ const pl = new T.Mesh(geo, mat); pl.position.y = .1; sg.add(pl); mk('box', c.jacket, [2.5, .56, .04], [0, .1, -.04], sg);
+ const P2 = {cup() { mk('cyl', '#ffffff', [.5, .6, .5], [1.3, .9, .3], g); mk('cyl', '#5a3a22', [.44, .04, .44], [1.3, 1.21, .3], g) },
+  papers() { for (let i = 0; i < 6; i++) mk('box', '#fbfbf7', [.9, .1, 1.1], [1.3, .05 + i * .11, .3], g) },
+  stop() { const st = mk('cyl', '#d62828', [1.1, .08, 1.1], [1.4, 2.4, 0], g); st.rotation.x = Math.PI / 2; mk('box', '#9aa0a8', [.08, 2.4, .08], [1.4, 1.2, -.06], g) },
+  cake() { mk('cyl', '#f9d7e3', [1, .5, 1], [1.4, .25, .3], g); mk('cyl', '#be185d', [1.02, .12, 1.02], [1.4, .52, .3], g); mk('box', '#8b9099', [.9, 1.1, .7], [-1.4, .55, .2], g); mk('box', '#111111', [.6, .05, .2], [-1.4, 1.1, .2], g) },
+  bus() { mk('box', '#15803d', [1.8, 1.6, 4.2], [-2.2, .9, -.6], g); mk('box', '#bfe3ff', [1.84, .5, 3.4], [-2.2, 1.3, -.6], g) },
+  phone() { mk('box', '#111111', [.2, .38, .08], [.6, 2.25, .1], g); mk('sph', '#f6e05e', [.35, .35, .35], [1.3, .2, .4], g) },
+  board() { mk('box', '#f5f5f4', [.8, 1, .06], [1.3, 1.1, .3], g) },
+  folder() { mk('box', '#c0392b', [1, .8, .2], [1.3, .5, .3], g) },
+  flag() { mk('box', '#8b6a4a', [.06, 2.6, .06], [1.3, 1.3, 0], g); mk('box', '#2563eb', [1, .6, .04], [1.8, 2.3, 0], g) },
+  case() { mk('box', '#7c2d12', [.7, .9, .35], [1.2, .45, .3], g); mk('box', '#1d1f22', [.3, .1, .1], [1.2, .95, .3], g) }};
+ P2[c.prop]();
+ g.rotation.y = side < 0 ? .5 : -.5; g.scale.setScalar(2.1);
+ g.userData = {tex, geo, mat, body, armL, armR, sg}; return g;
+}
 const skier = person({jacket: '#cfe9df', trim: '#8fbfae', pants: '#3f4a2b', helmet: '#141414', goggles: '#ff8a1f'});
 const cop = person({jacket: '#2a3442', trim: '#d9aa3f', pants: '#1f2937', helmet: '#c0392b', goggles: '#4dd2ff', board: true});
 scene.add(skier, cop); skier.visible = cop.visible = false;
@@ -377,7 +430,7 @@ function makeGate(label, fin, ski) {
 /* ---------- estado ---------- */
 let G = null, back = [], FX = [];
 function add(m, d, x, kind) { m.position.x = x; scene.add(m); const o = {m, d, x, kind}; G.objs.push(o); m.position.z = -(d - G.dist); return o }
-function drop(o) { scene.remove(o.m); const u = o.m.userData; if (u && u.tex) { u.tex.dispose(); u.geo.dispose(); u.mat.dispose() } }
+function drop(o) { if (o.el) o.el.remove(); scene.remove(o.m); const u = o.m.userData; if (u && u.tex) { u.tex.dispose(); u.geo.dispose(); u.mat.dispose() } }
 function clearWorld() {
  if (G) G.objs.forEach(drop);
  back.forEach(m => scene.remove(m)); back = [];
@@ -476,6 +529,7 @@ function spawn() {
   G.finM = makeGate('META · ETAPA ' + (G.i + 1) + '/' + STAGES.length, true, G.ski); add(G.finM, G.finish, 0, 'gate');
   if (G.s.id === 'luces') add(DEC.arbolnav(3), G.finish + 14, -16, 'deco');
  }
+ if (G.state !== 'idle') G.gates.forEach((g, k) => { if (!g.cam && g.d - 78 < H) { g.cam = 1; const w = (CAMS[G.s.id] || [])[k]; if (!w) return; const side = k % 2 ? 1 : -1, x = side * (G.ski ? 10.4 : 7.4), o = add(crew(w, side), g.d - 78, x, 'cameo'); o.who = w; o.side = side } });
  if (G.s.id === 'costa' && !G.arena && G.gates.length && G.gates[2].d < H + 60) { G.arena = 1; arena(G.gates[2].d + 40, -40) }
 }
 
@@ -497,7 +551,33 @@ function talk(k, force) {
  if (!pool || (!force && (now - (G.said[k] || -99) < 7 || G.radioT > 2.2))) return;
  G.said[k] = now; const l = pick(pool); radio(l[0], l[1]); G.chatT = 8 + Math.random() * 3;
 }
-function ambient() { const l = G.chat[G.chatI++ % G.chat.length]; radio(l[0], l[1], 5.2); G.chatT = 8 + Math.random() * 4 }
+const V3 = new T.Vector3();
+function cameo(o, time) {
+ const u = o.m.userData, z = o.d - G.dist, near = z < 60 && z > -4;
+ u.armR.rotation.z = 2.6 + (near ? Math.sin(time * 9) * .45 : 0); u.armL.rotation.z = -2.6 - (near ? Math.sin(time * 9 + 1) * .3 : 0);
+ u.body.position.y = near ? Math.abs(Math.sin(time * 6)) * .25 : 0;
+ if (!o.line && z < 50 && G.state === 'drive') {
+  const c = CAMEO[o.who]; o.line = pick(c.l);
+  const k = api.cast(o.who), el = document.createElement('div'); el.className = 'av-b3'; el.style.setProperty('--a', k[2]);
+  el.innerHTML = `<b>${k[1]} ${esc(k[0])}</b>${esc(o.line)}`; wrap.appendChild(el); o.el = el;
+  G.chatT = Math.max(G.chatT, 9); if (G.radioT > 0) radio(null);
+  if (c.act === 'ring') api.sfx('coin');
+ }
+ if (o.line && !o.acted && z < 40 && G.state === 'drive') {
+  o.acted = true; const c = CAMEO[o.who], lane = LX[G.lane], at = o.d + 4;
+  if (c.act === 'cafe') { const t = add(BUILD.cafe(), at, lane, 'cafe'); t.spin = t.bob = true; t.toss = {t: 0, x0: o.x}; api.sfx('coin') }
+  if (c.act === 'copies') { const t = add(BUILD.copies(), at, lane, 'obst'); t.name = 'copies'; t.toss = {t: 0, x0: o.x}; api.sfx('hit') }
+  if (c.act === 'sello') for (let j = 0; j < 3; j++) { const t = add(BUILD.sello(), at + j * 3.5, lane, 'sello'); t.spin = t.bob = true; t.toss = {t: -j * .12, x0: o.x} }
+ }
+ if (o.el) {
+  if (z < -2 || G.state !== 'drive') { o.el.hidden = true; if (z < -2) { o.el.remove(); o.el = null } return }
+  V3.set(o.m.position.x, 9.2, o.m.position.z).project(cam);
+  if (V3.z > 1) { o.el.hidden = true; return }
+  const w = wrap.clientWidth, h = wrap.clientHeight, bw = o.el.offsetWidth / 2 + 6;
+  o.el.hidden = false; o.el.style.left = Math.max(bw, Math.min(w - bw, (V3.x + 1) / 2 * w)) + 'px'; o.el.style.top = Math.max(o.el.offsetHeight + 60, (1 - V3.y) / 2 * h) + 'px';
+ }
+}
+function ambient() { if (G.objs.some(o => o.el && !o.el.hidden)) { G.chatT = 3; return } const l = G.chat[G.chatI++ % G.chat.length]; radio(l[0], l[1], 5.2); G.chatT = 11 + Math.random() * 5 }
 let hudT = 0;
 function hud(dt) {
  hudT -= dt; if (hudT > 0) return; hudT = .1;
@@ -686,9 +766,11 @@ function update(dt, time) {
  for (const o of G.objs) {
   o.m.position.z = -(o.d - G.dist);
   if (o.spin) o.m.rotation.y += dt * 2.5;
-  if (o.bob) o.m.position.y = 1 + Math.sin(time * 3 + o.d) * .2;
+  if (o.bob && !o.toss) o.m.position.y = 1 + Math.sin(time * 3 + o.d) * .2;
   if (o.fly) { o.fly.t += dt; const t = o.fly.t; o.m.position.y = 7 * t - 9 * t * t; o.m.position.x = o.x + o.fly.vx * t; o.m.rotation.x += dt * 8; if (t > 1.2) o.gone = true }
   if (o.lift) for (const c of o.m.userData.ch) { c.position.z -= c.userData.dir * dt * 2.2; if (c.position.z < -45) c.position.z += 45; if (c.position.z > 0) c.position.z -= 45 }
+  if (o.kind === 'cameo') cameo(o, time);
+  if (o.toss) { o.toss.t += dt; const t = Math.min(1, o.toss.t / .7); o.m.position.x = o.toss.x0 + (o.x - o.toss.x0) * t; o.m.position.y = 1 + Math.sin(t * Math.PI) * 3.5; if (t >= 1) { o.toss = null; if (o.kind === 'obst') o.m.position.y = 0 } }
   if (o.sway) o.m.rotation.z = Math.sin(time * 2 + o.d) * .12;
   if (o.gate && o.gate.open && o.m.userData.piv) { const p = o.m.userData.piv; p.rotation.z += (1.4 - p.rotation.z) * Math.min(1, dt * 6) }
   if (drive && !o.hit && (o.kind === 'cafe' || o.kind === 'sello' || (!air && (o.kind === 'obst' || o.kind === 'jump')))) { const z = o.d - G.dist; if (z < 2.6 && z > -2.4 && Math.abs(o.x - vx) < 1.6) { o.hit = true; hit(o) } }
